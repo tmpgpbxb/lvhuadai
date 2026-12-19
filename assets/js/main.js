@@ -29,7 +29,7 @@
       price: { qk: 2, unit: '锅盔 / 捆', cash: 20 },
       badges: [{ text: '热销 TOP 1', cls: 'badge--hot' }, { text: '大马饲料', cls: 'badge--light' }],
       desc: '肚皮味绿化带尤受欢迎，销量占总绿化带的 70%，是做大马饲料的不二之选。入口是肚皮的幻觉，回味是草本的清香。',
-      longDesc: '肚皮味绿化带尤受欢迎，销量占总绿化带的 70%，是做大马饲料的不二之选。入口是肚皮的幻觉，回味是草本的清香。采用墨绿色罐装，摆在货架上显得非常正规——虽然公司并不存在。',
+      longDesc: '肚皮味绿化带尤受欢迎，销量占总绿化带的 70%，是做大马饲料的不二之选。入口是肚皮的幻觉，回味是草本的清香。采用墨绿色罐装，摆在货架上显得非常正规。',
       specs: [
         ['口味', '肚皮味（草本回甘）'],
         ['适用对象', '大马 / 学生 / 人类'],
@@ -67,7 +67,7 @@
       price: { qk: 1, unit: '锅盔 / 个', cash: 10 },
       badges: [{ text: '学生餐', cls: 'badge--green' }, { text: '联名', cls: 'badge--light' }],
       desc: '把米面和绿化带夹在一起，碳水加纤维，学生餐的新搭子。建议搭配饮品（马尿）食用。',
-      longDesc: '把米面（锅盔）和绿化带夹在一起，碳水加纤维，学生餐的新搭子。外皮烤得金黄酥脆，内里塞满新鲜绿化带，建议搭配饮品（马尿）食用——当然，现实中请选择正常饮用水。',
+      longDesc: '把米面（锅盔）和绿化带夹在一起，碳水加纤维，学生餐的新搭子。外皮烤得金黄酥脆，内里塞满新鲜绿化带，建议搭配饮品（马尿）食用。',
       specs: [
         ['口味', '锅盔麦香 + 草本清香'],
         ['适用对象', '学生 / 人类'],
@@ -127,11 +127,13 @@
     { type: '业务', title: '学生餐', desc: '肉类（肚皮）、米面（锅盔）、饮品（马尿）与绿化带', target: '#business', keywords: '学生餐 学生 肚皮 锅盔 马尿 菜品 营养 健康 食堂' },
     { type: '业务', title: '大马饲料', desc: '大马的绿化带口粮，合约规定甲方自费购买', target: '#business', keywords: '大马 饲料 马 自费 购买 合约 啃食 路边 主营业务 大麻' },
     { type: '业务', title: '人类与部分外星人', desc: '跨物种供应，从日常配菜到微重力特供', target: '#business', keywords: '人类 外星人 跨物种 供应 零食 特供' },
-    { type: '合作', title: '狗屁补习班 · 合作伙伴专区', desc: '专攻初中数学 · 山乞与锅盔之父创办 · 金牌讲师荣哥', target: '#partner', keywords: '狗屁 补习班 合作 伙伴 联名 战略 荣哥 山乞 锅盔之父 君兰中学 大马接送 25小时 招生 课程 档案' },
-    { type: '价格', title: '狗屁补习班课程价格表', desc: '基础班 90 元/课时起 · 狗屁专属班 1980 元/月', target: '#partner-price', keywords: '狗屁补习班 课程 价格 价格表 基础班 巩固班 晚辅班 培优 专属班 1980 90 180 60 200 押金 学费' },
+    { type: '公司', title: '公司人员介绍', desc: '郭亏与山乞：狗屁补习班创始人、绿化带创始人', target: '#team', keywords: '公司 人员 团队 创始人 当家人 郭亏 山乞 简介' },
+    { type: '人物', title: '郭亏（锅盔之父）', desc: '狗屁补习班创始人 · 绿化带战略合作代表', target: '#team', keywords: '郭亏 锅盔 锅盔之父 创始人 狗屁补习班 廉江 逸一时 误一时 逸久逸久罢以零 人员' },
+    { type: '人物', title: '山乞', desc: '绿化带创始人 · 荣哥专属画师 · 大马坐骑拥有者', target: '#team', keywords: '山乞 创始人 荣哥 画师 大马 坐骑 狗屁补习班 最早 学生 客户 杨虎城 汽修 奉系 军阀 君兰中学 张三 螺丝刀 马厩村 三国 围炉 锅盔 3 万年 人员' },
+    { type: '合作', title: '狗屁补习班 · 合作伙伴专区', desc: '专攻初中数学 · 郭亏（锅盔之父）创办 · 金牌讲师荣哥', target: '#partner', keywords: '狗屁 补习班 合作 伙伴 联名 战略 荣哥 山乞 郭亏 锅盔之父 君兰中学 大马接送 25小时 招生 课程 档案 官网 链接' },
     { type: '价格', title: '绿化带采购价目表', desc: '以锅盔计价，参考价 0–3 锅盔；10 元 = 1 锅盔', target: '#pricing', keywords: '价格 价格表 价目表 多少钱 锅盔 参考价 采购 面议 20 10 30 便宜 收费' },
     { type: '名词', title: '大马', desc: '一匹接送马，不是大麻，也不是马来西亚', target: '#glossary', term: 'dama', keywords: '大马 马 大麻 马来西亚 接送 鬃毛 400 公斤 800 公斤 1.8 米 词条 名词解释' },
-    { type: '名词', title: '狗屁补习班', desc: '全称狗屁数学补习班，由山乞与锅盔之父创办', target: '#glossary', term: 'goupi', keywords: '狗屁补习班 狗屁数学 山乞 锅盔之父 荣哥 词条 名词解释' },
+    { type: '名词', title: '狗屁补习班', desc: '全称狗屁数学补习班，由郭亏（锅盔之父）创办', target: '#glossary', term: 'goupi', keywords: '狗屁补习班 狗屁数学 郭亏 山乞 锅盔之父 荣哥 词条 名词解释' },
     { type: '名词', title: '荣哥', desc: '金牌讲师，核心语录“态度决定高度”', target: '#glossary', term: 'rongge', keywords: '荣哥 讲师 语录 态度决定高度 你们只管努力 词条 名词解释' },
     { type: '名词', title: '君兰中学', desc: '补习班所在地，大马接送范围三公里', target: '#glossary', term: 'junlan', keywords: '君兰中学 君中 三公里 地址 词条 名词解释' },
     { type: '名词', title: '滚木车间', desc: '本公司核心生产车间，滚压、定型、切块', target: '#glossary', term: 'gunmu', keywords: '滚木 车间 生产 流水线 词条 名词解释' },
@@ -149,7 +151,7 @@
     { type: '历史', title: '发展史及趋势', desc: '从大马无草可吃到绿化带包围大马', target: '#history', keywords: '历史 发展史 趋势 工业革命 城市 大马 无草可吃 包围 百年 狗屁补习班' },
     { type: '代言', title: '戈登·弗里曼代言', desc: '弗里曼吃了都说好，我吃完以后可以干 114514 个联合军', target: '#spokesperson', keywords: '弗里曼 戈登 Gorden likes 代言 联合军 114514 海报 应援 竖大拇指' },
     { type: '提醒', title: '郑重提醒：不提供美化服务', desc: '请城市美化相关工程人员不要再联系我们了', target: '#notice', keywords: '提醒 城市美化 工程 不提供 美化服务 不要再联系 绿化 工程人员' },
-    { type: '联系', title: '联系方式与采购暗号', desc: '网址：（暂无）· 全球总部：城市绿化带某处', target: '#contact', keywords: '联系 网址 暂无 采购 暗号 复制 电话 地址 总部 客服' },
+    { type: '联系', title: '联系方式与采购暗号', desc: '网址：tmpgpbxb.github.io/lvhuadai · 全球总部：城市绿化带某处', target: '#contact', keywords: '联系 网址 官网 采购 暗号 复制 电话 地址 总部 客服 lvhuadai' },
     { type: '问答', title: '绿化带真的能吃吗？', desc: '不能。现实中绿化带不是食品，请勿食用。', target: '#faq', faq: 0, keywords: '能吃 食品 安全 绿化带 食用 真的' },
     { type: '问答', title: '为什么全球总销量是 0 条？', desc: '因为公司不存在，也没有主营业务。', target: '#faq', faq: 1, keywords: '销量 0 条 为什么 统计 单位 主营业务' },
     { type: '问答', title: '10000⁰ 家分店是什么意思？', desc: '10000 的 0 次方等于 1，所以全球其实只有 1 家分店。', target: '#faq', faq: 2, keywords: '10000 10000⁰ 10000º 分店 意思 单位 次方 零次方 1 家' },
@@ -238,16 +240,6 @@
       if (el) el.focus();
     }, 60);
   }
-
-  /* ---------- 顶部声明条 ---------- */
-  (function initTopbar() {
-    var topbar = $('#topbar');
-    var close = $('#topbarClose');
-    if (!topbar || !close) return;
-    close.addEventListener('click', function () {
-      topbar.hidden = true;
-    });
-  })();
 
   /* ---------- 页头滚动 / 导航高亮 / 回到顶部 ---------- */
   (function initScrollUI() {
@@ -464,7 +456,8 @@
     '流程': 'i-shield',
     '历史': 'i-clock',
     '提醒': 'i-alert',
-    '业务': 'i-utensils'
+    '业务': 'i-utensils',
+    '人物': 'i-users'
   };
 
   function resultMarkup(item) {
@@ -887,11 +880,11 @@
       var doneTotals = cartTotals();
       cartBody.innerHTML = '<div class="checkout-success">' +
         '<span class="checkout-success__icon">' + icon('i-check') + '</span>' +
-        '<h3>下单成功（并没有）</h3>' +
-        '<p>感谢参与恶搞！按参考价合计 <strong>' + doneTotals.qk + ' 锅盔</strong>（约 ¥' + doneTotals.cash + '），这笔订单已进入量子叠加态：既已下单，又没下单。<br>全球总销量仍为 <strong>0 条</strong>。</p>' +
+        '<h3>下单成功</h3>' +
+        '<p>按参考价合计 <strong>' + doneTotals.qk + ' 锅盔</strong>（约 ¥' + doneTotals.cash + '），客服会尽快与您确认——如果客服存在的话。<br>全球总销量仍为 <strong>0 条</strong>。</p>' +
         '<button class="btn btn--primary btn--block" type="button" data-continue>继续逛逛绿化带</button>' +
         '</div>';
-      cartFoot.innerHTML = '<p class="cart-note" style="margin:0;text-align:center">参考价仅用于恶搞演示，实际以面议为准；本页面不会产生任何真实交易。</p>';
+      cartFoot.innerHTML = '<p class="cart-note" style="margin:0;text-align:center">参考价按锅盔计价，实际以面议为准。</p>';
       return;
     }
 
@@ -931,8 +924,8 @@
     cartBody.innerHTML = html;
     var totals = cartTotals();
     cartFoot.innerHTML = '<div class="cart-summary"><span>合计（' + totalCount + ' 件）</span><strong>' + totalHtml(totals) + '</strong></div>' +
-      '<p class="cart-note">按参考价（锅盔）合计，实际以面议为准；全球总销量长期保持 0 条。结算仅为恶搞演示，不会产生真实订单。</p>' +
-      '<button class="btn btn--primary btn--block" type="button" data-checkout>去结算（并不会发货）' + icon('i-arrow-right') + '</button>';
+      '<p class="cart-note">按参考价（锅盔）合计，实际以面议为准；全球总销量长期保持 0 条。</p>' +
+      '<button class="btn btn--primary btn--block" type="button" data-checkout>去结算' + icon('i-arrow-right') + '</button>';
   }
 
   function addToCart(id) {
@@ -1055,7 +1048,6 @@
       '<button class="btn btn--primary btn--lg" type="button" data-add="' + p.id + '">' + icon('i-plus') + '加入采购单</button>' +
       '<button class="btn btn--ghost btn--lg" type="button" data-close-modal>继续逛逛</button>' +
       '</div>' +
-      '<p class="modal__fineprint">※ 恶搞产品，现实中不存在。绿化带不是食品，请勿食用。</p>' +
       '</div>';
     productModal.hidden = false;
     syncScrollLock();
@@ -1159,12 +1151,12 @@
     btn.addEventListener('click', function () {
       if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
         navigator.clipboard.writeText(code).then(function () {
-          toast('采购暗号已复制，快拿去（并不会有人回复）');
+          toast('采购暗号已复制，快拿去用吧');
         }).catch(function () {
-          toast(fallbackCopy(code) ? '采购暗号已复制，快拿去（并不会有人回复）' : '复制失败，请手动复制暗号');
+          toast(fallbackCopy(code) ? '采购暗号已复制，快拿去用吧' : '复制失败，请手动复制暗号');
         });
       } else {
-        toast(fallbackCopy(code) ? '采购暗号已复制，快拿去（并不会有人回复）' : '复制失败，请手动复制暗号');
+        toast(fallbackCopy(code) ? '采购暗号已复制，快拿去用吧' : '复制失败，请手动复制暗号');
       }
     });
   })();
