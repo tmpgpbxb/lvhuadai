@@ -131,6 +131,7 @@
     { type: '人物', title: '郭亏（锅盔之父）', desc: '狗屁补习班创始人 · 绿化带战略合作代表', target: '#team', keywords: '郭亏 锅盔 锅盔之父 创始人 狗屁补习班 廉江 逸一时 误一时 逸久逸久罢以零 人员' },
     { type: '人物', title: '山乞', desc: '绿化带创始人 · 荣哥专属画师 · 大马坐骑拥有者', target: '#team', keywords: '山乞 创始人 荣哥 画师 大马 坐骑 狗屁补习班 最早 学生 客户 杨虎城 汽修 奉系 军阀 君兰中学 张三 螺丝刀 马厩村 三国 围炉 锅盔 3 万年 人员' },
     { type: '合作', title: '狗屁补习班 · 合作伙伴专区', desc: '专攻初中数学 · 郭亏（锅盔之父）创办 · 金牌讲师荣哥', target: '#partner', keywords: '狗屁 补习班 合作 伙伴 联名 战略 荣哥 山乞 郭亏 锅盔之父 君兰中学 大马接送 25小时 招生 课程 档案 官网 链接' },
+    { type: '附赠', title: '荣哥图集 · 合作附赠服务', desc: '买绿化带随单附赠：11 幅荣哥课堂速写，可翻看、可下载、可弹语录', target: '#gallery', keywords: '荣哥 图集 相册 照片 速写 手绘 附赠 赠品 下载 语录 态度 高度 学什么 考普高 只管努力 山乞 画师 看图' },
     { type: '价格', title: '绿化带采购价目表', desc: '以锅盔计价，参考价 0–3 锅盔；10 元 = 1 锅盔', target: '#pricing', keywords: '价格 价格表 价目表 多少钱 锅盔 参考价 采购 面议 20 10 30 便宜 收费' },
     { type: '名词', title: '大马', desc: '一匹接送马，不是大麻，也不是马来西亚', target: '#glossary', term: 'dama', keywords: '大马 马 大麻 马来西亚 接送 鬃毛 400 公斤 800 公斤 1.8 米 词条 名词解释' },
     { type: '名词', title: '狗屁补习班', desc: '全称狗屁数学补习班，由郭亏（锅盔之父）创办', target: '#glossary', term: 'goupi', keywords: '狗屁补习班 狗屁数学 郭亏 山乞 锅盔之父 荣哥 词条 名词解释' },
@@ -205,7 +206,9 @@
     var searchOpen = !$('#searchOverlay').hidden;
     var modalOpen = !$('#productModal').hidden;
     var cartOpen = $('#cartDrawer').classList.contains('is-open');
-    doc.body.classList.toggle('no-scroll', searchOpen || modalOpen || cartOpen);
+    var viewerOpen = $('#ronggeViewer') && !$('#ronggeViewer').hidden;
+    var bonusOpen = $('#bonusModal') && !$('#bonusModal').hidden;
+    doc.body.classList.toggle('no-scroll', searchOpen || modalOpen || cartOpen || viewerOpen || bonusOpen);
   }
 
   function scrollToEl(el) {
@@ -251,6 +254,7 @@
       about: '',
       business: '',
       partner: '',
+      gallery: '#gallery',
       products: '#products',
       pricing: '#pricing',
       process: '#process',
@@ -261,7 +265,7 @@
       faq: '#faq',
       contact: '#faq'
     };
-    var sections = ['home', 'about', 'business', 'partner', 'products', 'pricing', 'process', 'history', 'spokesperson', 'notice', 'glossary', 'faq', 'contact']
+    var sections = ['home', 'about', 'business', 'partner', 'gallery', 'products', 'pricing', 'process', 'history', 'spokesperson', 'notice', 'glossary', 'faq', 'contact']
       .map(function (id) { return doc.getElementById(id); })
       .filter(Boolean);
     var ticking = false;
@@ -457,7 +461,8 @@
     '历史': 'i-clock',
     '提醒': 'i-alert',
     '业务': 'i-utensils',
-    '人物': 'i-users'
+    '人物': 'i-users',
+    '附赠': 'i-image'
   };
 
   function resultMarkup(item) {
@@ -543,6 +548,27 @@
   var heroInput = $('#heroSearchInput');
   var heroSuggest = $('#heroSearchSuggest');
   var heroClear = $('#heroSearchClear');
+  var heroForm = $('#heroSearch');
+
+  // 联想面板挂到 body 上，用 fixed 定位，避免被首屏的 overflow / 层级裁切遮挡
+  if (heroSuggest && heroSuggest.parentNode !== document.body) {
+    document.body.appendChild(heroSuggest);
+  }
+
+  function positionHeroSuggest() {
+    if (!heroSuggest || heroSuggest.hidden || !heroForm) return;
+    var rect = heroForm.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) {
+      hideHeroSuggest();
+      return;
+    }
+    var top = Math.round(rect.bottom + 10);
+    var maxH = Math.min(390, Math.max(160, window.innerHeight - top - 16));
+    heroSuggest.style.left = Math.round(rect.left) + 'px';
+    heroSuggest.style.top = top + 'px';
+    heroSuggest.style.width = Math.round(rect.width) + 'px';
+    heroSuggest.style.maxHeight = Math.round(maxH) + 'px';
+  }
 
   function hideHeroSuggest() {
     if (!heroSuggest) return;
@@ -566,6 +592,7 @@
     }
     heroSuggest.hidden = false;
     heroInput.setAttribute('aria-expanded', 'true');
+    positionHeroSuggest();
   }
 
   function submitHeroSearch() {
@@ -629,8 +656,10 @@
       });
     }
     doc.addEventListener('click', function (e) {
-      if (!e.target.closest('#heroSearch')) hideHeroSuggest();
+      if (!e.target.closest('#heroSearch') && !e.target.closest('#heroSearchSuggest')) hideHeroSuggest();
     });
+    window.addEventListener('resize', positionHeroSuggest);
+    window.addEventListener('scroll', positionHeroSuggest, { passive: true });
     $$('.chip--search').forEach(function (chip) {
       chip.addEventListener('click', function () {
         var q = chip.dataset.query;
@@ -740,7 +769,7 @@
       var target = e.target;
       var typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
       if (!typing && (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'))) {
-        if (searchOverlay.hidden && $('#productModal').hidden && !$('#cartDrawer').classList.contains('is-open')) {
+        if (searchOverlay.hidden && $('#productModal').hidden && $('#ronggeViewer').hidden && $('#bonusModal').hidden && !$('#cartDrawer').classList.contains('is-open')) {
           e.preventDefault();
           openSearchOverlay(doc.activeElement);
         }
@@ -882,6 +911,12 @@
         '<span class="checkout-success__icon">' + icon('i-check') + '</span>' +
         '<h3>下单成功</h3>' +
         '<p>按参考价合计 <strong>' + doneTotals.qk + ' 锅盔</strong>（约 ¥' + doneTotals.cash + '），客服会尽快与您确认——如果客服存在的话。<br>全球总销量仍为 <strong>0 条</strong>。</p>' +
+        '<div class="checkout-bonus">' +
+          '<div class="checkout-bonus__head"><span class="checkout-bonus__icon">' + icon('i-gift') + '</span><strong>附赠服务已解锁</strong></div>' +
+          '<p class="checkout-bonus__title">《荣哥图集》已加入本网站</p>' +
+          '<p class="checkout-bonus__desc">11 幅荣哥课堂速写 · 可翻看 · 可下载 · 可弹语录</p>' +
+          '<button class="btn btn--soft btn--sm btn--block" type="button" data-open-gallery>打开荣哥图集' + icon('i-arrow-right') + '</button>' +
+        '</div>' +
         '<button class="btn btn--primary btn--block" type="button" data-continue>继续逛逛绿化带</button>' +
         '</div>';
       cartFoot.innerHTML = '<p class="cart-note" style="margin:0;text-align:center">参考价按锅盔计价，实际以面议为准。</p>';
@@ -998,8 +1033,14 @@
       }
       if (e.target.closest('[data-checkout]')) {
         checkoutDone = true;
+        var newlyUnlocked = unlockGallery();
         renderCart();
         openFocus(cartDrawer, '[data-continue]');
+        if (newlyUnlocked) {
+          window.setTimeout(function () {
+            openBonusModal($('[data-continue]', cartDrawer));
+          }, 420);
+        }
         return;
       }
       if (e.target.closest('[data-continue]')) {
@@ -1161,13 +1202,320 @@
     });
   })();
 
+  /* ---------- 荣哥图集：合作附赠服务 ---------- */
+  var RONGGE_PHOTOS = [
+    { file: 'rg-01', caption: '学什么啊你！', alt: '荣哥手绘速写：戴眼镜的荣哥，旁边写着“学什么啊你！”', w: 1600, h: 1278, tw: 640, th: 511 },
+    { file: 'rg-02', caption: '荣哥本哥', alt: '荣哥手绘速写：荣哥半身像，背景写着大大的“荣哥”二字', w: 1600, h: 1600, tw: 640, th: 640 },
+    { file: 'rg-03', caption: '越期中考试！', alt: '荣哥手绘速写：单行簿上被红笔涂画的荣哥，写着“越期中考试！”', w: 1600, h: 1230, tw: 640, th: 492 },
+    { file: 'rg-04', caption: '5.22 · 荣哥立像', alt: '荣哥手绘速写：5.22 画的荣哥全身立像，旁边写着“荣哥”', w: 1182, h: 1600, tw: 473, th: 640 },
+    { file: 'rg-05', caption: '讲话声，请听题', alt: '荣哥手绘速写：荣哥头戴蝴蝶结，周围是音符、讲话声和数学公式', w: 1600, h: 1158, tw: 640, th: 463 },
+    { file: 'rg-06', caption: '红笔批改中', alt: '荣哥手绘速写：荣哥半身像，被红笔批改涂画', w: 1336, h: 1600, tw: 535, th: 640 },
+    { file: 'rg-07', caption: '刘海版荣哥', alt: '荣哥手绘速写：留着厚刘海的荣哥正面像', w: 1600, h: 1010, tw: 640, th: 404 },
+    { file: 'rg-08', caption: '眼镜特写', alt: '荣哥手绘速写：荣哥眼镜与鼻子的正面特写', w: 1600, h: 1200, tw: 640, th: 480 },
+    { file: 'rg-09', caption: '讲台上的荣哥', alt: '荣哥手绘速写：荣哥全身立像，一只手抬起', w: 1200, h: 1600, tw: 480, th: 640 },
+    { file: 'rg-10', caption: '旁边的“毛”', alt: '荣哥手绘速写：荣哥正面头像，右侧写着一个“毛”字', w: 1200, h: 1600, tw: 480, th: 640 },
+    { file: 'rg-11', caption: '戴帽子的速写', alt: '荣哥手绘速写：戴着帽子的荣哥侧脸', w: 1204, h: 1600, tw: 482, th: 640 }
+  ];
+  var RONGGE_QUOTES = ['态度决定你的高度', '你学什么', '你学什么狗屁', '你这个态度怎么考普高', '只管努力，只管去做'];
+  var GALLERY_KEY = 'greenbelt-rongge-gallery';
+
+  var galleryLocked = $('#galleryLocked');
+  var galleryBody = $('#galleryBody');
+  var galleryGrid = $('#galleryGrid');
+  var navGallery = $('#navGallery');
+  var viewer = $('#ronggeViewer');
+  var viewerImg = $('#viewerImg');
+  var viewerIndexEl = $('#viewerIndex');
+  var viewerTotalEl = $('#viewerTotal');
+  var viewerCaption = $('#viewerCaption');
+  var viewerDownload = $('#viewerDownload');
+  var viewerStrip = $('#viewerStrip');
+  var viewerQuote = $('#viewerQuote');
+  var viewerQuoteText = $('#viewerQuoteText');
+  var viewerFigure = $('#viewerFigure');
+  var bonusModal = $('#bonusModal');
+  var bonusTrigger = null;
+  var viewerTrigger = null;
+  var viewerIdx = 0;
+  var quoteShowTimer = null;
+  var quoteHideTimer = null;
+  var lastQuote = -1;
+  var galleryRendered = false;
+  var galleryUnlocked = false;
+  try { galleryUnlocked = window.localStorage.getItem(GALLERY_KEY) === '1'; } catch (err) { galleryUnlocked = false; }
+
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function photoSrc(p, full) {
+    return 'assets/img/rongge/' + p.file + (full ? '.jpg' : '-thumb.jpg');
+  }
+
+  function photoDownloadName(i) {
+    return '荣哥图集-' + pad2(i + 1) + '.jpg';
+  }
+
+  function renderGallery() {
+    if (galleryRendered || !galleryGrid) return;
+    galleryRendered = true;
+    galleryGrid.innerHTML = RONGGE_PHOTOS.map(function (p, i) {
+      return '<figure class="gallery-item">' +
+        '<button class="gallery-item__open" type="button" data-viewer-open="' + i + '" aria-label="查看第 ' + (i + 1) + ' 幅：' + p.caption + '">' +
+          '<span class="gallery-item__frame"><img src="' + photoSrc(p, false) + '" alt="' + p.alt + '" width="' + p.tw + '" height="' + p.th + '" loading="lazy" decoding="async"></span>' +
+          '<span class="gallery-item__overlay" aria-hidden="true">' + icon('i-expand') + '<span>点击查看</span></span>' +
+        '</button>' +
+        '<figcaption class="gallery-item__cap">' +
+          '<span class="gallery-item__no">No.' + pad2(i + 1) + '</span>' +
+          '<span class="gallery-item__title">' + p.caption + '</span>' +
+          '<a class="gallery-item__dl" href="' + photoSrc(p, true) + '" download="' + photoDownloadName(i) + '" data-dl="' + i + '" aria-label="下载第 ' + (i + 1) + ' 幅：' + p.caption + '" title="下载这张照片">' + icon('i-download') + '</a>' +
+        '</figcaption>' +
+      '</figure>';
+    }).join('');
+    if (viewerStrip) {
+      viewerStrip.innerHTML = '<div class="viewer__strip-inner">' + RONGGE_PHOTOS.map(function (p, i) {
+        return '<button class="viewer__thumb" type="button" data-viewer-jump="' + i + '" aria-label="第 ' + (i + 1) + ' 幅：' + p.caption + '"><img src="' + photoSrc(p, false) + '" alt="" width="' + p.tw + '" height="' + p.th + '" loading="lazy"></button>';
+      }).join('') + '</div>';
+    }
+    if (viewerTotalEl) viewerTotalEl.textContent = String(RONGGE_PHOTOS.length);
+  }
+
+  function applyGalleryState() {
+    if (galleryLocked) galleryLocked.hidden = galleryUnlocked;
+    if (galleryBody) galleryBody.hidden = !galleryUnlocked;
+    if (galleryUnlocked) {
+      renderGallery();
+      if (navGallery) navGallery.hidden = false;
+    }
+  }
+
+  function unlockGallery() {
+    if (galleryUnlocked) return false;
+    galleryUnlocked = true;
+    try { window.localStorage.setItem(GALLERY_KEY, '1'); } catch (err) { /* 忽略隐私模式等异常 */ }
+    applyGalleryState();
+    return true;
+  }
+
+  function openBonusModal(trigger) {
+    if (!bonusModal) return;
+    bonusTrigger = trigger || doc.activeElement;
+    bonusModal.hidden = false;
+    syncScrollLock();
+    openFocus(bonusModal, '[data-open-gallery]');
+  }
+
+  function closeBonusModal(restoreFocus) {
+    if (!bonusModal || bonusModal.hidden) return;
+    bonusModal.hidden = true;
+    syncScrollLock();
+    if (restoreFocus !== false && bonusTrigger && typeof bonusTrigger.focus === 'function') bonusTrigger.focus();
+  }
+
+  function showQuote() {
+    if (!viewerQuote || !viewerQuoteText || !viewer || viewer.hidden) return;
+    var idx = Math.floor(Math.random() * RONGGE_QUOTES.length);
+    var guard = 0;
+    while (RONGGE_QUOTES.length > 1 && idx === lastQuote && guard < 12) {
+      idx = Math.floor(Math.random() * RONGGE_QUOTES.length);
+      guard += 1;
+    }
+    lastQuote = idx;
+    viewerQuoteText.textContent = RONGGE_QUOTES[idx];
+    viewerQuote.hidden = false;
+    viewerQuote.classList.remove('is-pop');
+    void viewerQuote.offsetWidth;
+    viewerQuote.classList.add('is-pop');
+    window.clearTimeout(quoteHideTimer);
+    quoteHideTimer = window.setTimeout(function () { viewerQuote.hidden = true; }, 2600);
+  }
+
+  function showViewerPhoto(i) {
+    if (!viewer || !RONGGE_PHOTOS.length) return;
+    var total = RONGGE_PHOTOS.length;
+    viewerIdx = ((i % total) + total) % total;
+    var p = RONGGE_PHOTOS[viewerIdx];
+    if (viewerImg) {
+      viewerImg.src = photoSrc(p, true);
+      viewerImg.alt = p.alt;
+      viewerImg.width = p.w;
+      viewerImg.height = p.h;
+      viewerImg.classList.remove('is-in');
+      void viewerImg.offsetWidth;
+      viewerImg.classList.add('is-in');
+    }
+    if (viewerIndexEl) viewerIndexEl.textContent = String(viewerIdx + 1);
+    if (viewerCaption) viewerCaption.textContent = 'No.' + pad2(viewerIdx + 1) + ' · ' + p.caption;
+    if (viewerDownload) {
+      viewerDownload.href = photoSrc(p, true);
+      viewerDownload.setAttribute('download', photoDownloadName(viewerIdx));
+    }
+    if (viewerStrip) {
+      $$('.viewer__thumb', viewerStrip).forEach(function (t, k) {
+        t.classList.toggle('is-active', k === viewerIdx);
+        if (k === viewerIdx) t.setAttribute('aria-current', 'true');
+        else t.removeAttribute('aria-current');
+      });
+      var active = viewerStrip.querySelector('.viewer__thumb.is-active');
+      if (active && active.scrollIntoView) {
+        active.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    }
+    // 预载相邻两张，翻页更顺
+    var next = new Image();
+    next.src = photoSrc(RONGGE_PHOTOS[(viewerIdx + 1) % total], true);
+    var prev = new Image();
+    prev.src = photoSrc(RONGGE_PHOTOS[(viewerIdx - 1 + total) % total], true);
+    // 每翻到一幅新图，都弹一句随机荣哥语录
+    window.clearTimeout(quoteShowTimer);
+    if (viewerQuote) viewerQuote.hidden = true;
+    quoteShowTimer = window.setTimeout(showQuote, 240);
+  }
+
+  function openViewer(i, trigger) {
+    if (!viewer || !galleryUnlocked) return;
+    renderGallery();
+    viewerTrigger = trigger || doc.activeElement;
+    viewer.hidden = false;
+    syncScrollLock();
+    showViewerPhoto(i || 0);
+    openFocus(viewer, '[data-viewer-close]');
+  }
+
+  function closeViewer(restoreFocus) {
+    if (!viewer || viewer.hidden) return;
+    viewer.hidden = true;
+    window.clearTimeout(quoteShowTimer);
+    window.clearTimeout(quoteHideTimer);
+    if (viewerQuote) viewerQuote.hidden = true;
+    syncScrollLock();
+    if (restoreFocus !== false && viewerTrigger && typeof viewerTrigger.focus === 'function') viewerTrigger.focus();
+  }
+
+  (function initRonggeGallery() {
+    applyGalleryState();
+    var galleryCartBtn = $('#galleryOpenCart');
+    if (galleryCartBtn) galleryCartBtn.addEventListener('click', function () { openCart(galleryCartBtn); });
+    if (!viewer) return;
+
+    doc.addEventListener('click', function (e) {
+      var openBtn = e.target.closest('[data-viewer-open]');
+      if (openBtn) {
+        openViewer(Number(openBtn.dataset.viewerOpen), openBtn);
+        return;
+      }
+      var jump = e.target.closest('[data-viewer-jump]');
+      if (jump) {
+        showViewerPhoto(Number(jump.dataset.viewerJump));
+        return;
+      }
+      var dl = e.target.closest('.gallery-item__dl');
+      if (dl) {
+        toast('已开始下载：' + photoDownloadName(Number(dl.dataset.dl)));
+        return;
+      }
+      if (e.target.closest('[data-viewer-close]')) {
+        closeViewer(true);
+        return;
+      }
+      if (e.target.closest('[data-viewer-prev]')) {
+        showViewerPhoto(viewerIdx - 1);
+        return;
+      }
+      if (e.target.closest('[data-viewer-next]')) {
+        showViewerPhoto(viewerIdx + 1);
+        return;
+      }
+      if (e.target.closest('[data-open-gallery]')) {
+        closeBonusModal(false);
+        if (cartDrawer && cartDrawer.classList.contains('is-open')) closeCart(false);
+        var gallerySec = $('#gallery');
+        if (gallerySec) gallerySec.scrollIntoView({ behavior: 'auto', block: 'start' });
+        openViewer(0, null);
+        return;
+      }
+      if (e.target.closest('[data-close-bonus]')) {
+        closeBonusModal(true);
+      }
+    });
+
+    if (viewerDownload) {
+      viewerDownload.addEventListener('click', function () {
+        var p = RONGGE_PHOTOS[viewerIdx];
+        if (p) toast('已开始下载：' + photoDownloadName(viewerIdx));
+      });
+    }
+
+    // 看图模式：左右滑动翻页、轻点图片弹语录
+    var drag = { x: 0, y: 0, down: false };
+    if (viewerFigure) {
+      viewerFigure.addEventListener('pointerdown', function (e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        drag.down = true;
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+      });
+      viewerFigure.addEventListener('pointerup', function (e) {
+        if (!drag.down) return;
+        drag.down = false;
+        var dx = e.clientX - drag.x;
+        var dy = e.clientY - drag.y;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+          showViewerPhoto(viewerIdx + (dx < 0 ? 1 : -1));
+        } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+          showQuote();
+        }
+      });
+      viewerFigure.addEventListener('pointercancel', function () { drag.down = false; });
+      viewerFigure.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    }
+  })();
+
   /* ---------- 全局键盘：Esc 关闭浮层 + 焦点循环 ---------- */
   doc.addEventListener('keydown', function (e) {
     var modalOpen = productModal && !productModal.hidden;
     var searchOpen = searchOverlay && !searchOverlay.hidden;
     var cartOpen = cartDrawer && cartDrawer.classList.contains('is-open');
+    var viewerOpen = viewer && !viewer.hidden;
+    var bonusOpen = bonusModal && !bonusModal.hidden;
+
+    if (viewerOpen) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeViewer(true);
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showViewerPhoto(viewerIdx - 1);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showViewerPhoto(viewerIdx + 1);
+        return;
+      }
+      if (e.key === ' ' || e.key === 'Enter') {
+        var tag = e.target && e.target.tagName;
+        if (tag !== 'BUTTON' && tag !== 'A') {
+          e.preventDefault();
+          showQuote();
+          return;
+        }
+      }
+    }
 
     if (e.key === 'Escape') {
+      if (viewerOpen) {
+        e.preventDefault();
+        closeViewer(true);
+        return;
+      }
+      if (bonusOpen) {
+        e.preventDefault();
+        closeBonusModal(true);
+        return;
+      }
       if (modalOpen) {
         e.preventDefault();
         closeProductModal(true);
@@ -1186,7 +1534,9 @@
     }
 
     if (e.key === 'Tab') {
-      if (modalOpen) trapFocus(e, productModal.querySelector('.modal__panel'));
+      if (viewerOpen) trapFocus(e, viewer);
+      else if (bonusOpen) trapFocus(e, bonusModal.querySelector('.modal__panel'));
+      else if (modalOpen) trapFocus(e, productModal.querySelector('.modal__panel'));
       else if (searchOpen) trapFocus(e, searchOverlay.querySelector('.search-overlay__panel'));
       else if (cartOpen) trapFocus(e, cartDrawer.querySelector('.drawer__panel'));
     }

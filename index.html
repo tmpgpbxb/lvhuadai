@@ -46,6 +46,12 @@
     <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5ZM8 7.5h8M8 11h5"/></symbol>
     <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8-9-9Z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 19.5h14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17 4.8-4.6 3.2 3 2.5-2.2 4.5 4"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.8"/><path d="M3.5 9h17M12 9v11M12 9c-1.5-3.6-3.2-4.8-4.8-4.2C5.6 5.4 6 8 8.6 9M12 9c1.5-3.6 3.2-4.8 4.8-4.2C18.4 5.4 18 8 15.4 9"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
   </svg>
 
   <!-- 页头 -->
@@ -63,6 +69,7 @@
         <a class="nav__link" href="#partner">合作伙伴</a>
         <a class="nav__link" href="#products">产品矩阵</a>
         <a class="nav__link" href="#pricing">价格表</a>
+        <a class="nav__link nav__link--gallery" id="navGallery" href="#gallery" hidden>荣哥图集<span class="nav__new" aria-hidden="true"></span></a>
         <a class="nav__link" href="#process">生产流程</a>
         <a class="nav__link" href="#history">发展史</a>
         <a class="nav__link" href="#glossary">名词解释</a>
@@ -84,6 +91,7 @@
               <a class="app-item" href="#partner"><span class="app-item__icon app-item__icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span><span>合作伙伴</span></a>
               <a class="app-item" href="#products"><span class="app-item__icon app-item__icon--green"><svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg></span><span>产品目录</span></a>
               <a class="app-item" href="#pricing"><span class="app-item__icon app-item__icon--yellow"><svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg></span><span>价格表</span></a>
+              <a class="app-item" href="#gallery"><span class="app-item__icon app-item__icon--red"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><span>荣哥图集</span></a>
               <a class="app-item" href="#business"><span class="app-item__icon app-item__icon--green"><svg class="icon" aria-hidden="true"><use href="#i-utensils"></use></svg></span><span>学生餐</span></a>
               <a class="app-item" href="#process"><span class="app-item__icon app-item__icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span><span>生产流程</span></a>
               <a class="app-item" href="#history"><span class="app-item__icon app-item__icon--yellow"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span><span>发展史</span></a>
@@ -116,6 +124,7 @@
         <a href="#partner">合作伙伴</a>
         <a href="#products">产品矩阵</a>
         <a href="#pricing">价格表</a>
+        <a href="#gallery">荣哥图集</a>
         <a href="#process">生产流程</a>
         <a href="#history">发展史</a>
         <a href="#spokesperson">代言人</a>
@@ -321,9 +330,9 @@
             <div class="person-card__body">
               <p class="person-card__role">狗屁补习班创始人 · 绿化带战略合作代表</p>
               <h3>郭亏</h3>
-              <p class="person-card__alias">锅盔之父 · 出生于濂江市（此地不存在）</p>
+              <p class="person-card__alias">锅盔之父 · 出生于廉江市（此地不存在）</p>
               <p>郭亏一生都对锅盔有极高的追求：他补习班的套餐，甚至是自己的名字，都融合了锅盔。而这一切，都源于他小时候不小心尝过的那一次锅盔——自此，锅盔就一直在鼓励着他。</p>
-              <p>侏罗纪时期，他创立了狗屁补习班，培育出了一批又一人群批考不上普高的学生，拯救了无数即将要被高中祸害的人（bushi）。</p>
+              <p>侏罗纪时期，他创立了狗屁补习班，培育出了一批又一批考不上普高的学生，拯救了无数即将要被高中祸害的人（bushi）。</p>
               <blockquote class="person-quote">
                 <p>“逸一时，误一时，逸久逸久罢以零。”</p>
                 <footer>这句话刚说出来时引得哄堂大笑，但当你真正去读懂这句话时，才发现这就是人生的真理。</footer>
@@ -348,13 +357,13 @@
               <p>早年，他从狗屁补习班简陋的环境、瘦弱的大马和不堪的饮食中得到启发，刻苦学习，想要改变狗屁补习班的现状。毕业后，他开始一手操办起绿化带的生产与销售，把公司做大做强；在绿化带尚未普及的城市，他免费发放绿化带，拯救饥饿的大马。</p>
               <p>如今，他公司旗下的绿化带已在世界各地畅销，也拥有许多知名的大客户，包括但不限于：</p>
               <ul class="client-chips" aria-label="山乞的知名客户">
-                <li>杨虎诚汽修店</li>
-                <li>奉系军伐</li>
-                <li>珺栏中学</li>
+                <li>杨虎城汽修店</li>
+                <li>奉系军阀</li>
+                <li>君兰中学</li>
                 <li>狗屁补习班</li>
                 <li>张三螺丝刀专卖店</li>
                 <li>马厩村</li>
-                <li>三蝈魏炉锅盔</li>
+                <li>三国围炉锅盔</li>
               </ul>
               <p>其中，狗屁补习班为战略合作伙伴，现已签约与其进行长达 <strong>3 万年</strong> 的合作。</p>
               <div class="person-card__actions">
@@ -391,13 +400,13 @@
 
           <article class="audience-card reveal" style="--delay: 100ms">
             <div class="audience-card__media">
-              <img src="assets/img/horse.jpg" alt="一匹棕色名叫大木棍的大马在城市公园的草坪上吃草" width="1800" height="1200" loading="lazy">
+              <img src="assets/img/horse.jpg" alt="一匹棕色大马在城市公园的草坪上吃草" width="1800" height="1200" loading="lazy">
               <span class="badge badge--blue">核心客户</span>
             </div>
             <div class="audience-card__body">
               <h3>大马饲料</h3>
               <p>为解决<a class="term-link" href="#term-dama" data-term="dama">大马</a>对饲料的需求量巨大，以及会啃食路边非公司绿化带等行为，我们给大马提供了超级多的绿化带。但由于合约问题，需要甲方自费购买。</p>
-              <p class="audience-card__note">吃完路边的，记得回来买我们的。</p>
+              <p class="audience-card__note">吃完路边的，记得回来买公司的。</p>
               <button class="text-link" type="button" data-jump-filter="feed">查看大马饲料 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
             </div>
           </article>
@@ -437,14 +446,14 @@
           <div class="partner-hero__brand">
             <span class="partner-hero__stamp" aria-hidden="true">战略合作伙伴</span>
             <div class="partner-hero__logo">
-              <img src="assets/img/logo-goupi.png" alt="狗屁补习班 Logo：绿色学士帽、深绿色字母 G吧 与黄色流苏" width="520" height="439" loading="lazy">
+              <img src="assets/img/logo-goupi.png" alt="狗屁补习班 Logo：绿色学士帽、深绿色字母 G 与黄色流苏" width="520" height="439" loading="lazy">
             </div>
             <p class="partner-hero__since">EST. 侏罗纪 · 专攻初中数学</p>
           </div>
           <div class="partner-hero__copy">
             <p class="kicker"><span class="kicker__num">04</span> 战略合作伙伴</p>
             <h2 class="section-title" id="partnerTitle">狗屁补习班：<br>一间从侏罗纪开到<br class="partner-br">现在的补习班</h2>
-            <p class="section-lead">专攻初中数学，是珺栏中学周边 1 亿+ 家长的优先选择。由<a class="inline-link" href="#team">郭亏（锅盔之父）</a>创办，本公司创始人<a class="inline-link" href="#team">山乞</a>是那里最早的学生。本着“量大管饱、课间加餐”的原则，双方建立了长期（且离谱）的合作关系。</p>
+            <p class="section-lead">专攻初中数学，是君兰中学周边 1 亿+ 家长的优先选择。由<a class="inline-link" href="#team">郭亏（锅盔之父）</a>创办，本公司创始人<a class="inline-link" href="#team">山乞</a>是那里最早的学生。本着“量大管饱、课间加餐”的原则，双方建立了长期（且离谱）的合作关系。</p>
             <div class="partner-hero__tags">
               <span class="tag tag--green">专攻初中数学</span>
               <span class="tag tag--blue">零基础友好</span>
@@ -467,7 +476,7 @@
         <dl class="partner-facts reveal">
           <div><dt>创办人</dt><dd><a class="inline-link" href="#team">郭亏（锅盔之父）</a></dd></div>
           <div><dt>金牌讲师</dt><dd>荣哥</dd></div>
-          <div><dt>校区地址</dt><dd>珺栏中学正对面 狗屁大道 114514 号</dd></div>
+          <div><dt>校区地址</dt><dd>君兰中学正对面 狗屁大道 114514 号</dd></div>
           <div><dt>官方网站</dt><dd><a class="inline-link" href="https://tmpgpbxb.github.io/gpbxb/" target="_blank" rel="noopener noreferrer">tmpgpbxb.github.io/gpbxb <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></dd></div>
         </dl>
 
@@ -510,7 +519,7 @@
                 <span class="coop-card__tag">三公里内</span>
               </div>
               <h4>大马接送能量站</h4>
-              <p>大马接送范围限珺栏中学周边三公里。途中啃食路边非公司绿化带的行为，由本公司提供付费口粮兜底——合约规定甲方自费。</p>
+              <p>大马接送范围限君兰中学周边三公里。途中啃食路边非公司绿化带的行为，由本公司提供付费口粮兜底——合约规定甲方自费。</p>
               <a class="text-link" href="#term-dama" data-term="dama">大马是谁？ <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
             </article>
           </div>
@@ -531,7 +540,7 @@
               <div><dt>主营业务</dt><dd>初中数学补习 · 提分辅导（不包会）</dd></div>
               <div><dt>创办人</dt><dd><a class="inline-link" href="#team">郭亏（锅盔之父）</a></dd></div>
               <div><dt>金牌讲师</dt><dd>荣哥</dd></div>
-              <div><dt>校区地址</dt><dd>珺栏中学正对面 狗屁大道 114514 号</dd></div>
+              <div><dt>校区地址</dt><dd>君兰中学正对面 狗屁大道 114514 号</dd></div>
               <div><dt>官方网站</dt><dd><a class="inline-link" href="https://tmpgpbxb.github.io/gpbxb/" target="_blank" rel="noopener noreferrer">tmpgpbxb.github.io/gpbxb</a></dd></div>
               <div><dt>当前状态</dt><dd><span class="status-dot" aria-hidden="true"></span>2027 秋季“渡劫”招生中</dd></div>
             </dl>
@@ -558,11 +567,51 @@
       </div>
     </section>
 
+    <!-- 荣哥图集：合作附赠服务 -->
+    <section class="section gallery" id="gallery" aria-labelledby="galleryTitle">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="kicker"><span class="kicker__num">05</span> 合作附赠服务</p>
+          <h2 class="section-title" id="galleryTitle">荣哥图集：<br class="gallery-br"><span class="gallery__mark">买绿化带，送荣哥</span></h2>
+          <p class="section-lead">本公司与狗屁补习班联合推出的随单附赠服务：每完成一笔绿化带采购，网站里就会多出一套《荣哥图集》——由荣哥专属画师山乞亲笔绘制的 11 幅课堂速写。点开任意一幅即可进入看图模式，再点一下照片，还能随机领取一句荣哥语录。</p>
+        </div>
+
+        <div class="gallery-lock reveal" id="galleryLocked">
+          <div class="gallery-lock__blur" aria-hidden="true">
+            <img src="assets/img/rongge/rg-01-thumb.jpg" alt="" width="640" height="511">
+            <img src="assets/img/rongge/rg-04-thumb.jpg" alt="" width="473" height="640">
+            <img src="assets/img/rongge/rg-05-thumb.jpg" alt="" width="640" height="463">
+            <img src="assets/img/rongge/rg-03-thumb.jpg" alt="" width="640" height="492">
+            <img src="assets/img/rongge/rg-09-thumb.jpg" alt="" width="480" height="640">
+          </div>
+          <div class="gallery-lock__card">
+            <span class="gallery-lock__icon" aria-hidden="true"><svg class="icon"><use href="#i-lock"></use></svg></span>
+            <p class="gallery-lock__kicker">随单附赠 · 尚未解锁</p>
+            <h3>《荣哥图集》还没出现在网页里</h3>
+            <p>把任意一款绿化带加入采购单，然后点击「去结算」。下单成功后，网页中会自动多出这套图集，并弹出提示带你来看。</p>
+            <div class="gallery-lock__actions">
+              <a class="btn btn--primary" href="#products">去挑一捆绿化带 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              <button class="btn btn--ghost" type="button" id="galleryOpenCart">查看采购单</button>
+            </div>
+            <p class="gallery-lock__hint">解锁后会一直保留，刷新页面也不会消失。</p>
+          </div>
+        </div>
+
+        <div class="gallery__body" id="galleryBody" hidden>
+          <div class="gallery__toolbar reveal">
+            <p class="gallery__status"><span class="gallery__status-dot" aria-hidden="true"></span> 已解锁 · 共 11 幅 · 点击任意一幅进入看图模式</p>
+            <p class="gallery__tip"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> 看图时再点一下照片，弹出荣哥语录；右上角可下载</p>
+          </div>
+          <div class="gallery__grid" id="galleryGrid"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 产品矩阵 -->
     <section class="section products" id="products" aria-labelledby="productsTitle">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker"><span class="kicker__num">05</span> 产品介绍：绿化带</p>
+          <p class="kicker"><span class="kicker__num">06</span> 产品介绍：绿化带</p>
           <h2 class="section-title" id="productsTitle">一棵绿化带，<br>N 种离谱吃法</h2>
           <p class="section-lead">从大马饲料到外星特供，总有一款绿化带，让你吃完想竖大拇指。</p>
         </div>
@@ -751,7 +800,7 @@
     <section class="section pricing" id="pricing" aria-labelledby="pricingTitle">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker"><span class="kicker__num">06</span> 采购价目表</p>
+          <p class="kicker"><span class="kicker__num">07</span> 采购价目表</p>
           <h2 class="section-title" id="pricingTitle">明码标价，<br>童叟无欺（大概）</h2>
           <p class="section-lead">本公司全线产品以<a class="term-link" href="#term-guokui" data-term="guokui">锅盔</a>计价，按 10 元 = 1 个肚皮味锅盔折算。价格表首次公开——虽然全球总销量仍然是 0 条。</p>
         </div>
@@ -852,7 +901,7 @@
     <section class="section process" id="process" aria-labelledby="processTitle">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker"><span class="kicker__num">07</span> 严格的生产流程</p>
+          <p class="kicker"><span class="kicker__num">08</span> 严格的生产流程</p>
           <h2 class="section-title" id="processTitle">从滚木车间，<br>到你的餐桌</h2>
           <p class="section-lead">我们的绿化带采用严格的生产流程（滚木车间）和精挑细选的肥料（马尿）进行流水线化生产。</p>
         </div>
@@ -923,7 +972,7 @@
     <section class="section history" id="history" aria-labelledby="historyTitle">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker"><span class="kicker__num">08</span> 发展史及趋势</p>
+          <p class="kicker"><span class="kicker__num">09</span> 发展史及趋势</p>
           <h2 class="section-title" id="historyTitle">一部城市、大马与<br>绿化带的百年史</h2>
           <p class="section-lead">从解决“大马无草可吃”的困境，到形成“绿化带包围大马”的趋势，我们一直在路上。</p>
         </div>
@@ -1003,7 +1052,7 @@
           </div>
 
           <div class="spokesperson__copy reveal" style="--delay: 100ms">
-            <p class="kicker"><span class="kicker__num">09</span> 品牌代言</p>
+            <p class="kicker"><span class="kicker__num">10</span> 品牌代言</p>
             <h2 class="section-title" id="spokespersonTitle">戈登·弗里曼：<br>弗里曼吃了都说好</h2>
             <div class="quote-block">
               <span class="quote-block__mark" aria-hidden="true">“</span>
@@ -1062,7 +1111,7 @@
     <section class="section glossary" id="glossary" aria-labelledby="glossaryTitle">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker"><span class="kicker__num">10</span> 专有名词解释</p>
+          <p class="kicker"><span class="kicker__num">11</span> 专有名词解释</p>
           <h2 class="section-title" id="glossaryTitle">先别急着吃，<br>先把黑话弄明白</h2>
           <p class="section-lead">“大马”不是大麻，“肚皮”不是肚皮，“10000⁰”也不是一万家。以下 15 个词条综合了原文与狗屁补习班官网的设定，按类别排列；点击页面中带下划线的词，可以直接跳到这里。</p>
         </div>
@@ -1077,7 +1126,7 @@
               </div>
               <h4 class="term-card__term">大马 <small>dà mǎ</small></h4>
               <p>狗屁补习班名下唯一指定接送用交通工具：<strong>一匹马</strong>。品种不详、脾气暴躁，身高约 1.8 米（不含鬃毛），体重约 400 公斤（心情好时）至 800 公斤（心情不好时）。</p>
-              <p>没有机动车牌照，不受《道路交通安全法》调整；接送范围限珺栏中学周边三公里。主食包括青草、胡萝卜、学生的暑假作业和家长的血压。裁决方式：嘶鸣一声＝同意，跺蹄两下＝反对，转身离开＝不予受理。</p>
+              <p>没有机动车牌照，不受《道路交通安全法》调整；接送范围限君兰中学周边三公里。主食包括青草、胡萝卜、学生的暑假作业和家长的血压。裁决方式：嘶鸣一声＝同意，跺蹄两下＝反对，转身离开＝不予受理。</p>
               <p class="term-card__source">出处：《大马饲料费代缴协议》第一、八条；狗屁补习班官网 FAQ</p>
             </article>
             <article class="term-card" id="term-goupi">
@@ -1086,7 +1135,7 @@
                 <span class="term-card__alias">全称：狗屁数学补习班</span>
               </div>
               <h4 class="term-card__term">狗屁补习班</h4>
-              <p>本公司战略合作伙伴，由郭亏（锅盔之父）创办，从侏罗纪开到现在，专攻初中数学；本公司创始人山乞是那里最早的学生。校址在珺栏中学正对面狗屁大道 114514 号，金牌讲师是荣哥。</p>
+              <p>本公司战略合作伙伴，由郭亏（锅盔之父）创办，从侏罗纪开到现在，专攻初中数学；本公司创始人山乞是那里最早的学生。校址在君兰中学正对面狗屁大道 114514 号，金牌讲师是荣哥。</p>
               <p>“狗屁”是机构名称的一部分，不是语气词。官网明示：只要你敢来，荣哥就敢教（不包会）。</p>
               <p class="term-card__source">出处：狗屁补习班官网；本站合作伙伴专区</p>
             </article>
@@ -1096,7 +1145,7 @@
                 <span class="term-card__alias">金牌讲师 · 狗屁补习班</span>
               </div>
               <h4 class="term-card__term">荣哥</h4>
-              <p>狗屁补习班金牌讲师，一线教学经验，擅长把难题讲通俗。办公室在珺栏中学正对面；入学笔试要默写他的语录，错一字扣 TREE(3) 分。</p>
+              <p>狗屁补习班金牌讲师，一线教学经验，擅长把难题讲通俗。办公室在君兰中学正对面；入学笔试要默写他的语录，错一字扣 TREE(3) 分。</p>
               <p>核心语录：“态度决定高度”“你们只管努力”。心情好的时候可以不作回应；如与常识冲突，以荣哥的心情为准，如荣哥的心情与大马的心情冲突，以大马为准。</p>
               <p class="term-card__source">出处：对方官网；《自愿放弃普高承诺书》第五、十六条</p>
             </article>
@@ -1105,9 +1154,9 @@
                 <span class="term-card__cat term-card__cat--blue">地点</span>
                 <span class="term-card__alias">补习班所在地</span>
               </div>
-              <h4 class="term-card__term">珺栏中学</h4>
-              <p>狗屁补习班就在珺栏中学正对面。大马接送范围限学校周边三公里，超出三公里大马有权拒绝出发，或以“马累了”为由原地休息。</p>
-              <p>珺栏中学周边 1 亿+ 家长是狗屁补习班的优先选择——原文如此，没有做过人口普查。</p>
+              <h4 class="term-card__term">君兰中学</h4>
+              <p>狗屁补习班就在君兰中学正对面。大马接送范围限学校周边三公里，超出三公里大马有权拒绝出发，或以“马累了”为由原地休息。</p>
+              <p>君兰中学周边 1 亿+ 家长是狗屁补习班的优先选择——原文如此，没有做过人口普查。</p>
               <p class="term-card__source">出处：对方官网；《大马饲料费代缴协议》第 2.1 条</p>
             </article>
             <article class="term-card" id="term-gunmu">
@@ -1244,7 +1293,7 @@
       <div class="container">
         <div class="faq__grid">
           <div class="faq__intro reveal">
-            <p class="kicker"><span class="kicker__num">11</span> 常见问题</p>
+            <p class="kicker"><span class="kicker__num">12</span> 常见问题</p>
             <h2 class="section-title" id="faqTitle">你可能想问的<br>14 个问题</h2>
             <p class="section-lead">我们整理了大家最常问的问题，其中第 09–14 条参考了狗屁补习班官网的 FAQ 原话。如果这里没有答案，那大概率是因为——公司不存在，客服也不存在。</p>
             <div class="faq__aside-card">
@@ -1309,7 +1358,7 @@
                 <span class="faq-item__toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"></use></svg></span>
               </summary>
               <div class="faq-item__a">
-                <p>本公司的战略合作伙伴，全称“狗屁数学补习班”，由郭亏（锅盔之父）创办，山乞是那里最早的学生，专攻初中数学，金牌讲师是荣哥，校区在珺栏中学正对面狗屁大道 114514 号。它也是“大马需求量增加”的重要推手。详细档案、合作内容和官网入口见<a class="inline-link" href="#partner">合作伙伴专区</a>。</p>
+                <p>本公司的战略合作伙伴，全称“狗屁数学补习班”，由郭亏（锅盔之父）创办，山乞是那里最早的学生，专攻初中数学，金牌讲师是荣哥，校区在君兰中学正对面狗屁大道 114514 号。它也是“大马需求量增加”的重要推手。详细档案、合作内容和官网入口见<a class="inline-link" href="#partner">合作伙伴专区</a>。</p>
               </div>
             </details>
             <details class="faq-item">
@@ -1354,7 +1403,7 @@
                 <span class="faq-item__toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"></use></svg></span>
               </summary>
               <div class="faq-item__a">
-                <p><span class="faq-origin">狗屁补习班官网 FAQ</span>据对方官网：大马均经过“珺栏中学交警大队认证”，不仅不堵车，还能走绿化带（扣分不怪他们）。唯一的缺点是偶尔会停下来吃路边的草，导致“轻微”迟到。本站提醒：这是恶搞，现实中请遵守交通规则，不要骑马上路。</p>
+                <p><span class="faq-origin">狗屁补习班官网 FAQ</span>据对方官网：大马均经过“君兰中学交警大队认证”，不仅不堵车，还能走绿化带（扣分不怪他们）。唯一的缺点是偶尔会停下来吃路边的草，导致“轻微”迟到。本站提醒：这是恶搞，现实中请遵守交通规则，不要骑马上路。</p>
               </div>
             </details>
             <details class="faq-item">
@@ -1395,7 +1444,7 @@
         <div class="cta__card reveal">
           <div class="cta__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="cta__copy">
-            <p class="kicker"><span class="kicker__num">12</span> 联系我们（如果可以的话）</p>
+            <p class="kicker"><span class="kicker__num">13</span> 联系我们（如果可以的话）</p>
             <h2 class="section-title" id="ctaTitle">量大管饱，来一捆？</h2>
             <p class="section-lead">网址：<a class="cta-link" href="https://tmpgpbxb.github.io/lvhuadai/" target="_blank" rel="noopener noreferrer">tmpgpbxb.github.io/lvhuadai</a> · 全球总部：城市绿化带某处（导航无法到达）· 客服：可能正在喂马。</p>
             <div class="cta__actions">
@@ -1437,6 +1486,7 @@
         <a href="#partner">合作伙伴</a>
         <a href="#products">产品矩阵</a>
         <a href="#pricing">采购价目表</a>
+        <a href="#gallery">荣哥图集</a>
         <a href="#process">生产流程</a>
       </div>
       <div class="footer__col">
@@ -1515,107 +1565,66 @@
     <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
   </button>
 
+  <!-- 荣哥图集 · 看图模式（类似微信） -->
+  <div class="viewer" id="ronggeViewer" role="dialog" aria-modal="true" aria-label="荣哥图集" hidden>
+    <div class="viewer__top">
+      <button class="viewer__btn" type="button" data-viewer-close aria-label="关闭看图模式">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <p class="viewer__count"><b id="viewerIndex">1</b> / <span id="viewerTotal">11</span></p>
+      <a class="viewer__btn viewer__btn--dl" id="viewerDownload" href="assets/img/rongge/rg-01.jpg" download="荣哥图集-01.jpg" title="下载这张照片">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg><span>下载</span>
+      </a>
+    </div>
+    <div class="viewer__stage">
+      <button class="viewer__nav viewer__nav--prev" type="button" data-viewer-prev aria-label="上一幅">
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+      </button>
+      <div class="viewer__figure" id="viewerFigure">
+        <img class="viewer__img" id="viewerImg" src="assets/img/rongge/rg-01.jpg" alt="" width="1600" height="1278" draggable="false">
+        <div class="viewer__quote" id="viewerQuote" hidden aria-live="polite">
+          <span class="viewer__quote-label">荣哥语录</span>
+          <p class="viewer__quote-text" id="viewerQuoteText"></p>
+        </div>
+      </div>
+      <button class="viewer__nav viewer__nav--next" type="button" data-viewer-next aria-label="下一幅">
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+      </button>
+    </div>
+    <div class="viewer__foot">
+      <p class="viewer__caption" id="viewerCaption"></p>
+      <div class="viewer__strip" id="viewerStrip" aria-label="图集缩略图"></div>
+    </div>
+  </div>
+
+  <!-- 下单成功 · 附赠服务解锁弹窗 -->
+  <div class="modal bonus-modal" id="bonusModal" hidden>
+    <div class="modal__backdrop" data-close-bonus></div>
+    <div class="modal__panel bonus-modal__panel" role="dialog" aria-modal="true" aria-labelledby="bonusTitle">
+      <button class="modal__close icon-btn" type="button" data-close-bonus aria-label="关闭提示">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <div class="bonus-modal__body">
+        <p class="bonus-modal__kicker"><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg> 下单成功 · 合作附赠服务已解锁</p>
+        <h2 id="bonusTitle">网页里多了一套<br><span>《荣哥图集》</span></h2>
+        <p class="bonus-modal__desc">感谢采购绿化带！随单附赠的《荣哥图集》已经出现在本网站的「荣哥图集」板块：11 幅荣哥课堂速写，由荣哥专属画师山乞亲笔绘制，可左右翻看、可下载，点一下照片还能领取一句荣哥语录。</p>
+        <div class="bonus-modal__stack" aria-hidden="true">
+          <img src="assets/img/rongge/rg-01-thumb.jpg" alt="" width="640" height="511">
+          <img src="assets/img/rongge/rg-02-thumb.jpg" alt="" width="640" height="640">
+          <img src="assets/img/rongge/rg-04-thumb.jpg" alt="" width="473" height="640">
+        </div>
+        <div class="bonus-modal__actions">
+          <button class="btn btn--primary btn--lg" type="button" data-open-gallery>打开荣哥图集 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          <button class="btn btn--ghost btn--lg" type="button" data-close-bonus>先看看别的</button>
+        </div>
+        <p class="bonus-modal__note">图集已永久解锁，之后可从导航栏或页脚的「荣哥图集」随时进入。</p>
+      </div>
+    </div>
+  </div>
+
   <!-- 轻提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/main.js" defer></script>
-<script>
-/* tmpgpbxb asset mirror loader: try jsDelivr/Fastly/Gcore/raw mirrors first, fall back to origin on failure. */
-(function(){
-  try{
-    if (location.hostname !== 'tmpgpbxb.github.io') return;
-    var parts = location.pathname.split('/').filter(Boolean);
-    var repo = parts[0];
-    if (!repo) return;
-    var MIRRORS = [
-      'https://cdn.jsdelivr.net/gh/tmpgpbxb/' + repo + '@main/',
-      'https://fastly.jsdelivr.net/gh/tmpgpbxb/' + repo + '@main/',
-      'https://gcore.jsdelivr.net/gh/tmpgpbxb/' + repo + '@main/',
-      'https://raw.githubusercontent.com/tmpgpbxb/' + repo + '/main/'
-    ];
-    function relOf(u){
-      if (!u) return null;
-      if (u.indexOf(location.origin + '/') === 0) {
-        var q = u.substring(location.origin.length + 1).split('/');
-        var at = q.indexOf(repo);
-        return at >= 0 ? q.slice(at + 1).join('/') : q.join('/');
-      }
-      if (!/^(https?:|data:|blob:|\/\/|#)/i.test(u)) return u.replace(/^\.?\//, '');
-      return null;
-    }
-    function isLocal(u){ return !!relOf(u); }
-    function chain(u){ var rel = u.replace(/^\.?\//, ''); var out = []; for (var i=0;i<MIRRORS.length;i++) out.push(MIRRORS[i] + rel); out.push(u); return out; }
-    function urlsFor(el, def){
-      // If element has data-mirror="repo/relative/path", try mirrors of that path first, then the origin URL.
-      var rel = el.getAttribute('data-mirror');
-      if (rel) { var c = chain(rel); c.pop(); c.push(el.getAttribute('src') || def || ''); return c; }
-      return chain(el.getAttribute('src') || def || '');
-    }
-    var imgs = document.querySelectorAll('img[src]');
-    for (var i=0;i<imgs.length;i++){
-      var im = imgs[i], s = im.getAttribute('src');
-      var rp = relOf(s);
-      if (!rp || im.hasAttribute('data-no-mirror')) continue;
-      (function(el, urls, idx){
-        if (idx >= urls.length){ el.src = urls[urls.length-1]; return; }
-        var done = false;
-        var timer = setTimeout(function(){ if (done) return; done = true; tryNext(); }, 7000);
-        function tryNext(){ if (el.dataset.mirrorDone) return; el.dataset.mirrorDone = '1'; el.onerror = null; el.onload = null; el.onerror = function(){ el.dataset.mirrorDone=''; tryIdx(urls, idx+1); }; el.onload = function(){ el.dataset.mirrorDone=''; }; el.src = urls[idx]; }
-        function tryIdx(u, k){ if (k >= u.length){ el.src = u[u.length-1]; return; } var d2=false; var t2=setTimeout(function(){ if (d2) return; d2=true; tryIdx(u,k+1); }, 7000); var prevErr = el.onerror; el.onerror = function(){ clearTimeout(t2); if (d2) return; d2=true; tryIdx(u,k+1); }; el.onload = function(){ clearTimeout(t2); d2=true; }; el.src = u[k]; }
-        clearTimeout(timer);
-        el.onerror = function(){ tryIdx(urls, idx+1); };
-        el.onload = function(){};
-        el.src = urls[idx];
-      })(im, chain(rp), 0);
-    }
-    var vids = document.querySelectorAll('video');
-    for (var v=0; v<vids.length; v++){
-      (function(vid){
-        var sources = vid.querySelectorAll('source[src]');
-        for (var k=0;k<sources.length;k++){
-          (function(srcEl){
-            var s = srcEl.getAttribute('src');
-            var dmem = srcEl.getAttribute('data-mirror');
-            var rp = relOf(s);
-            if (!rp && !dmem) return;
-            var urls = dmem ? (function(){ var c = chain(dmem); c.pop(); c.push(s); return c; })() : chain(rp), idx = 0;
-            function next(){ idx++; if (idx < urls.length){ srcEl.src = urls[idx]; vid.load(); } }
-            function arm(){ var t = setTimeout(function(){ if (vid.readyState < 1) next(); }, 7000); srcEl.onerror = function(){ clearTimeout(t); next(); }; }
-            srcEl.src = urls[0]; arm(); vid.load();
-          })(sources[k]);
-        }
-        var poster = vid.getAttribute('poster');
-        var prp = relOf(poster);
-        if (prp){
-          (function(p){ var urls = chain(prp), idx = 0; var probe = new Image(); probe.onload = function(){ vid.setAttribute('poster', probe.src); }; probe.onerror = function(){ idx++; if (idx < urls.length) probe.src = urls[idx]; }; probe.src = urls[0]; })(poster);
-        }
-      })(vids[v]);
-    }
-
-    // CSS background images on elements (site themes), mirror-first with origin fallback.
-    try{
-      var all = document.querySelectorAll('body *');
-      for (var e=0; e<all.length; e++){
-        var el = all[e];
-        var bg = '';
-        try { bg = getComputedStyle(el).backgroundImage || ''; } catch (x) { continue; }
-        if (!bg || bg.indexOf('url(') < 0) continue;
-        var mm = bg.match(/url\(["']?([^"')]+)["']?\)/);
-        if (!mm) continue;
-        var brp = relOf(mm[1]);
-        if (!brp) continue;
-        if (bg.indexOf('url(', bg.indexOf(mm[0]) + mm[0].length) >= 0) continue;
-        (function(node, orig){
-          var urls = chain(brp), idx = 0;
-          var probe = new Image();
-          probe.onload = function(){ node.style.backgroundImage = 'url("' + probe.src + '")'; };
-          probe.onerror = function(){ idx++; if (idx < urls.length) probe.src = urls[idx]; };
-          probe.src = urls[0];
-        })(el, mm[1]);
-      }
-    }catch(x){}
-  }catch(e){}
-})();
-</script>
 </body>
 </html>
