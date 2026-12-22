@@ -52,7 +52,27 @@
     <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.8"/><path d="M3.5 9h17M12 9v11M12 9c-1.5-3.6-3.2-4.8-4.8-4.2C5.6 5.4 6 8 8.6 9M12 9c1.5-3.6 3.2-4.8 4.8-4.2C18.4 5.4 18 8 15.4 9"/></symbol>
     <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
     <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M12 6l2.4-2.4M12 6 9.6 3.6M12 18l2.4 2.4M12 18l-2.4 2.4M6.2 9.4 3 8.8M6.2 14.6 3 15.2M17.8 9.4 21 8.8M17.8 14.6 21 15.2"/></symbol>
+    <symbol id="i-xmas-tree" viewBox="0 0 24 24"><path d="M12 1.9 13.4 4.5 16.3 4.8 14.2 7 14.7 9.9 12 8.5 9.3 9.9 9.8 7 7.7 4.8 10.6 4.5Z" fill="#f4c04e"/><path d="M12 6.6 16.4 12.7 13.7 12.5 17.8 18.3 12 17.7 6.2 18.3 10.3 12.5 7.6 12.7Z" fill="#1b7a46"/><path d="M10.5 17.8h3V21.2h-3z" fill="#8a5a2b"/><circle cx="10" cy="14.7" r="1" fill="#e53935"/><circle cx="14.2" cy="15.3" r="1" fill="#e53935"/><circle cx="12" cy="11.3" r=".9" fill="#f4c04e"/></symbol>
+    <symbol id="i-xmas-star" viewBox="0 0 24 24"><path d="M12 2.6 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.6 12 17.5 6.1 20.6 7.3 14.1 2.5 9.5 9.1 8.6Z" fill="#f4c04e" stroke="#c98a00" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-santa-hat" viewBox="0 0 64 48"><path d="M13 32C15 20 27 8 45 6c6-.6 10 2.5 10 7.5 0 5.5-5.5 10.5-11 14.5v4Z" fill="#d42a2a" stroke="#8f1d1d" stroke-width="1.4" stroke-linejoin="round"/><path d="M22 26c6-7 14-12 24-14" fill="none" stroke="#f26b62" stroke-width="2" stroke-linecap="round" opacity=".7"/><rect x="5" y="29" width="44" height="12" rx="6" fill="#fff" stroke="#e3dccb" stroke-width="1.4"/><circle cx="52" cy="8.5" r="6.5" fill="#fff" stroke="#e3dccb" stroke-width="1.4"/></symbol>
   </svg>
+
+  <!-- 圣诞顶栏（平安夜倒计时 / 圣诞主题） -->
+  <div class="xmas-bar" id="xmasBar" hidden>
+    <div class="container xmas-bar__inner">
+      <div class="xmas-bar__mode xmas-bar__mode--xmas">
+        <span class="xmas-bar__tag"><svg class="icon" aria-hidden="true"><use href="#i-xmas-tree"></use></svg>圣诞快乐</span>
+        <p><strong>MERRY CHRISTMAS · 圣诞快乐！</strong> 圣诞特供「圣诞节绿化带」限时上架，荣哥祝你圣诞节快乐。</p>
+        <button class="xmas-bar__close" type="button" data-xmas-dismiss aria-label="关闭圣诞提示"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="xmas-bar__mode xmas-bar__mode--eve">
+        <span class="xmas-bar__tag xmas-bar__tag--eve"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>平安夜</span>
+        <p>距离圣诞节还有 <strong class="xmas-countdown" id="xmasCountdown">00:00:00</strong> · 明天全站换上圣诞主题，圣诞特供「圣诞节绿化带」准时上架。</p>
+        <button class="xmas-bar__close" type="button" data-xmas-dismiss aria-label="关闭圣诞提示"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+    </div>
+  </div>
 
   <!-- 页头 -->
   <header class="site-header" id="siteHeader">
@@ -92,6 +112,7 @@
               <a class="app-item" href="#products"><span class="app-item__icon app-item__icon--green"><svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg></span><span>产品目录</span></a>
               <a class="app-item" href="#pricing"><span class="app-item__icon app-item__icon--yellow"><svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg></span><span>价格表</span></a>
               <a class="app-item" href="#gallery"><span class="app-item__icon app-item__icon--red"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><span>荣哥图集</span></a>
+              <a class="app-item xmas-only" href="#xmas"><span class="app-item__icon app-item__icon--red"><svg class="icon" aria-hidden="true"><use href="#i-xmas-tree"></use></svg></span><span>圣诞特供</span></a>
               <a class="app-item" href="#business"><span class="app-item__icon app-item__icon--green"><svg class="icon" aria-hidden="true"><use href="#i-utensils"></use></svg></span><span>学生餐</span></a>
               <a class="app-item" href="#process"><span class="app-item__icon app-item__icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span><span>生产流程</span></a>
               <a class="app-item" href="#history"><span class="app-item__icon app-item__icon--yellow"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span><span>发展史</span></a>
@@ -125,6 +146,7 @@
         <a href="#products">产品矩阵</a>
         <a href="#pricing">价格表</a>
         <a href="#gallery">荣哥图集</a>
+        <a class="xmas-only" href="#xmas">圣诞特供</a>
         <a href="#process">生产流程</a>
         <a href="#history">发展史</a>
         <a href="#spokesperson">代言人</a>
@@ -143,7 +165,8 @@
       <div class="hero__grain" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span>自公元前 2070 年 · 城市绿化带的源头公司</p>
+          <p class="eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span><span class="normal-only">自公元前 2070 年 · 城市绿化带的源头公司</span><span class="xmas-only eyebrow-pill__xmas"><svg class="icon" aria-hidden="true"><use href="#i-xmas-tree"></use></svg>圣诞快乐 · 圣诞特供「圣诞节绿化带」限时上架</span></p>
+          <p class="xmas-greeting xmas-only"><svg class="icon" aria-hidden="true"><use href="#i-xmas-tree"></use></svg><span>圣诞快乐</span><em>MERRY CHRISTMAS</em><svg class="icon" aria-hidden="true"><use href="#i-xmas-tree"></use></svg></p>
           <h1 class="hero__title" id="heroTitle">
             <span class="hero__line">专业生产！</span>
             <span class="hero__line hero__line--green">百年绿化带！</span>
@@ -167,6 +190,7 @@
             <button class="chip chip--search" type="button" data-query="大马饲料">大马饲料</button>
             <button class="chip chip--search" type="button" data-query="学生餐">学生餐</button>
             <button class="chip chip--search" type="button" data-query="外星特供">外星特供</button>
+            <button class="chip chip--search chip--xmas xmas-only" type="button" data-query="圣诞节绿化带"><svg class="icon" aria-hidden="true"><use href="#i-xmas-tree"></use></svg>圣诞节绿化带</button>
           </div>
 
           <div class="hero__actions">
@@ -181,9 +205,9 @@
           </ul>
         </div>
 
-        <div class="hero__visual" aria-label="绿色地球与公司数据">
-          <div class="earth-glow" aria-hidden="true"></div>
-          <div class="earth-wrap">
+        <div class="hero__visual" id="heroVisual" aria-label="绿色地球与公司数据">
+          <div class="earth-glow normal-only" aria-hidden="true"></div>
+          <div class="earth-wrap normal-only">
             <svg class="earth-ring" viewBox="0 0 520 520" aria-hidden="true">
               <defs>
                 <path id="earthRingPath" d="M260,260 m-244,0 a244,244 0 1,1 488,0 a244,244 0 1,1 -488,0"></path>
@@ -195,6 +219,65 @@
             </svg>
             <div class="earth-disc">
               <img src="assets/img/green-earth.jpg" alt="被绿色植被覆盖的绿色地球" width="1400" height="1400">
+            </div>
+          </div>
+
+          <div class="tree-wrap xmas-only" aria-hidden="true">
+            <div class="tree-glow"></div>
+            <svg class="tree-ring" viewBox="0 0 520 520">
+              <defs>
+                <path id="treeRingPath" d="M260,260 m-244,0 a244,244 0 1,1 488,0 a244,244 0 1,1 -488,0"></path>
+              </defs>
+              <circle cx="260" cy="260" r="226" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 9" opacity=".5"></circle>
+              <text>
+                <textPath href="#treeRingPath" startOffset="0">MERRY CHRISTMAS · 圣诞快乐 · 圣诞节绿化带 · 荣哥祝你圣诞节快乐 · MERRY CHRISTMAS · 圣诞快乐 · 圣诞节绿化带 · 荣哥祝你圣诞节快乐 · 大马也要吃圣诞树 · </textPath>
+              </text>
+            </svg>
+            <div class="tree-globe">
+              <span class="tree-snow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <svg class="tree-svg" viewBox="0 0 420 470">
+                <defs>
+                  <linearGradient id="xhT1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23a35c"/><stop offset="1" stop-color="#0f7a44"/></linearGradient>
+                  <linearGradient id="xhT2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b9352"/><stop offset="1" stop-color="#0c6b3a"/></linearGradient>
+                  <linearGradient id="xhT3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#148047"/><stop offset="1" stop-color="#0a5a31"/></linearGradient>
+                  <linearGradient id="xhT4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f7040"/><stop offset="1" stop-color="#084a28"/></linearGradient>
+                  <linearGradient id="xhPot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3261e"/><stop offset=".5" stop-color="#e04338"/><stop offset="1" stop-color="#a3161b"/></linearGradient>
+                  <radialGradient id="xhStar" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff3b0"/><stop offset=".6" stop-color="#f4c04e"/><stop offset="1" stop-color="#d99a1a"/></radialGradient>
+                  <radialGradient id="xhGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+                </defs>
+                <circle cx="210" cy="52" r="56" fill="url(#xhGlow)"/>
+                <rect x="190" y="396" width="40" height="42" rx="6" fill="#7a4a21"/>
+                <path d="M150 432 H270 L254 462 Q250 468 242 468 H178 Q170 468 166 462 Z" fill="url(#xhPot)"/>
+                <rect x="144" y="422" width="132" height="18" rx="9" fill="#ffffff"/>
+                <path d="M210 288 C 250 332 306 380 356 420 C 312 436 258 428 210 414 C 162 428 108 436 64 420 C 114 380 170 332 210 288 Z" fill="url(#xhT4)"/>
+                <path d="M210 208 C 242 250 288 296 328 334 C 292 348 250 340 210 328 C 170 340 128 348 92 334 C 132 296 178 250 210 208 Z" fill="url(#xhT3)"/>
+                <path d="M210 138 C 236 172 272 214 298 250 C 270 262 238 256 210 246 C 182 256 150 262 122 250 C 148 214 184 172 210 138 Z" fill="url(#xhT2)"/>
+                <path d="M210 78 C 228 108 252 140 270 170 C 250 180 228 176 210 168 C 192 176 170 180 150 170 C 168 140 192 108 210 78 Z" fill="url(#xhT1)"/>
+                <path d="M 84 414 C 130 424 170 414 210 406 C 250 414 290 424 336 414" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+                <path d="M 110 328 C 150 338 180 330 210 322 C 240 330 270 338 310 328" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".7"/>
+                <path d="M 140 246 C 168 254 190 248 210 242 C 230 248 252 254 280 246" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".68"/>
+                <path d="M 164 166 C 182 172 196 168 210 163 C 224 168 238 172 256 166" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".66"/>
+                <g class="tree-lights">
+                  <circle cx="196" cy="110" r="3.4" fill="#ffd76a" style="animation-delay:.1s"/>
+                  <circle cx="230" cy="150" r="3.4" fill="#ff6b5e" style="animation-delay:.5s"/>
+                  <circle cx="180" cy="192" r="3.4" fill="#8fd3ff" style="animation-delay:.9s"/>
+                  <circle cx="244" cy="222" r="3.4" fill="#ffd76a" style="animation-delay:1.3s"/>
+                  <circle cx="152" cy="278" r="3.4" fill="#ffd76a" style="animation-delay:1.1s"/>
+                  <circle cx="270" cy="288" r="3.4" fill="#8fd3ff" style="animation-delay:.7s"/>
+                  <circle cx="124" cy="374" r="3.4" fill="#ff6b5e" style="animation-delay:1s"/>
+                  <circle cx="298" cy="382" r="3.4" fill="#ffd76a" style="animation-delay:.6s"/>
+                </g>
+                <circle cx="210" cy="128" r="12" fill="#e53935" stroke="#fff" stroke-width="3"/>
+                <circle cx="206" cy="124" r="3" fill="#ff8a80"/>
+                <circle cx="166" cy="212" r="11" fill="#f4c04e" stroke="#fff" stroke-width="3"/>
+                <circle cx="254" cy="212" r="11" fill="#1a73e8" stroke="#fff" stroke-width="3"/>
+                <circle cx="210" cy="272" r="12" fill="#f4c04e" stroke="#fff" stroke-width="3"/>
+                <circle cx="132" cy="316" r="11" fill="#e53935" stroke="#fff" stroke-width="3"/>
+                <circle cx="288" cy="316" r="11" fill="#f4c04e" stroke="#fff" stroke-width="3"/>
+                <circle cx="160" cy="392" r="11" fill="#1a73e8" stroke="#fff" stroke-width="3"/>
+                <circle cx="260" cy="392" r="11" fill="#e53935" stroke="#fff" stroke-width="3"/>
+                <path d="M210 22 L218.6 42.2 L240.5 44.3 L224 58.9 L228.9 80.4 L210 69.4 L191.1 80.4 L196 58.9 L179.5 44.3 L201.4 42.2 Z" fill="url(#xhStar)" stroke="#c98a00" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
             </div>
           </div>
 
@@ -218,7 +301,7 @@
             <span class="pulse-dot pulse-dot--blue" aria-hidden="true"></span>
             全球 <strong>10000⁰</strong> 家分店（= 1 家）
           </div>
-          <div class="float-pill float-pill--since">EST. 2070 BC</div>
+          <div class="float-pill float-pill--since"><span class="normal-only">EST. 2070 BC</span><span class="xmas-only">MERRY CHRISTMAS</span></div>
         </div>
       </div>
     </section>
@@ -400,7 +483,7 @@
 
           <article class="audience-card reveal" style="--delay: 100ms">
             <div class="audience-card__media">
-              <img src="assets/img/horse.jpg" alt="一匹棕色大马在城市公园的草坪上吃草" width="1800" height="1200" loading="lazy">
+              <img src="assets/img/horse.jpg" data-xmas-src="assets/img/horse-xmas.jpg" alt="一匹棕色大马在城市公园的草坪上吃草" width="1800" height="1200" loading="lazy">
               <span class="badge badge--blue">核心客户</span>
             </div>
             <div class="audience-card__body">
@@ -454,6 +537,11 @@
             <p class="kicker"><span class="kicker__num">04</span> 战略合作伙伴</p>
             <h2 class="section-title" id="partnerTitle">狗屁补习班：<br>一间从侏罗纪开到<br class="partner-br">现在的补习班</h2>
             <p class="section-lead">专攻初中数学，是君兰中学周边 1 亿+ 家长的优先选择。由<a class="inline-link" href="#team">郭亏（锅盔之父）</a>创办，本公司创始人<a class="inline-link" href="#team">山乞</a>是那里最早的学生。本着“量大管饱、课间加餐”的原则，双方建立了长期（且离谱）的合作关系。</p>
+            <a class="partner-xmas xmas-only" href="https://tmpgpbxb.github.io/gpbxb/" target="_blank" rel="noopener noreferrer">
+              <span class="partner-xmas__icon"><svg class="icon" aria-hidden="true"><use href="#i-xmas-tree"></use></svg></span>
+              <span class="partner-xmas__text"><strong>狗屁补习班官网圣诞活动已上线</strong><small>圣诞也要补课，圣诞也要吃绿化带 · 点击前往官网查看圣诞活动</small></span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
             <div class="partner-hero__tags">
               <span class="tag tag--green">专攻初中数学</span>
               <span class="tag tag--blue">零基础友好</span>
@@ -599,10 +687,143 @@
 
         <div class="gallery__body" id="galleryBody" hidden>
           <div class="gallery__toolbar reveal">
-            <p class="gallery__status"><span class="gallery__status-dot" aria-hidden="true"></span> 已解锁 · 共 11 幅 · 点击任意一幅进入看图模式</p>
+            <p class="gallery__status"><span class="gallery__status-dot" aria-hidden="true"></span> 已解锁 · 共 11 幅 · 点击任意一幅进入看图模式<span class="gallery__xmas-badge" id="galleryXmasBadge" hidden><svg class="icon" aria-hidden="true"><use href="#i-xmas-star"></use></svg>荣哥圣诞语录已解锁</span></p>
             <p class="gallery__tip"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> 看图时再点一下照片，弹出荣哥语录；右上角可下载</p>
           </div>
           <div class="gallery__grid" id="galleryGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 圣诞特供 · 圣诞互动（仅圣诞主题显示） -->
+    <section class="section xmas xmas-only" id="xmas" aria-labelledby="xmasTitle">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="kicker kicker--xmas"><svg class="icon" aria-hidden="true"><use href="#i-xmas-tree"></use></svg> 圣诞特供 · MERRY CHRISTMAS</p>
+          <h2 class="section-title" id="xmasTitle">圣诞互动：<br class="xmas-br"><span class="xmas__mark">给绿化带也过个圣诞</span></h2>
+          <p class="section-lead">先亲手装扮一棵绿化带圣诞树，再拆开礼物盒抽一句祝福；最后别忘了带一棵「圣诞节绿化带」回家——荣哥的圣诞语录要靠它解锁。</p>
+        </div>
+
+        <div class="xmas-grid">
+          <article class="xmas-card xmas-card--tree reveal">
+            <div class="xmas-card__head">
+              <div>
+                <p class="xmas-card__kicker">01 · 装扮圣诞树</p>
+                <h3>绿化带圣诞树</h3>
+              </div>
+              <p class="xmas-card__status">已挂 <strong id="treeCount">0</strong> / 9</p>
+            </div>
+            <p class="xmas-card__desc">先在下面挑一件挂饰，再点圣诞树上的虚线圈挂上去；点已经挂好的挂饰可以取下来。挂满 9 件有惊喜。</p>
+            <div class="tree-deco">
+              <div class="tree-deco__stage" id="treeStage">
+                <svg class="tree-deco__svg" viewBox="0 0 420 470" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="xgT1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23a35c"/><stop offset="1" stop-color="#0f7a44"/></linearGradient>
+                    <linearGradient id="xgT2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b9352"/><stop offset="1" stop-color="#0c6b3a"/></linearGradient>
+                    <linearGradient id="xgT3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#148047"/><stop offset="1" stop-color="#0a5a31"/></linearGradient>
+                    <linearGradient id="xgT4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f7040"/><stop offset="1" stop-color="#084a28"/></linearGradient>
+                    <linearGradient id="xgPot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3261e"/><stop offset=".5" stop-color="#e04338"/><stop offset="1" stop-color="#a3161b"/></linearGradient>
+                    <radialGradient id="xgStar" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff3b0"/><stop offset=".6" stop-color="#f4c04e"/><stop offset="1" stop-color="#d99a1a"/></radialGradient>
+                    <radialGradient id="xgGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+                  </defs>
+                  <ellipse cx="210" cy="448" rx="150" ry="16" fill="#0c2318" opacity=".16"/>
+                  <circle class="tree-halo" cx="210" cy="52" r="52" fill="url(#xgGlow)"/>
+                  <rect x="190" y="396" width="40" height="42" rx="6" fill="#7a4a21"/>
+                  <path d="M150 432 H270 L254 462 Q250 468 242 468 H178 Q170 468 166 462 Z" fill="url(#xgPot)"/>
+                  <rect x="144" y="422" width="132" height="18" rx="9" fill="#ffffff"/>
+                  <path d="M210 288 C 250 332 306 380 356 420 C 312 436 258 428 210 414 C 162 428 108 436 64 420 C 114 380 170 332 210 288 Z" fill="url(#xgT4)"/>
+                  <path d="M210 208 C 242 250 288 296 328 334 C 292 348 250 340 210 328 C 170 340 128 348 92 334 C 132 296 178 250 210 208 Z" fill="url(#xgT3)"/>
+                  <path d="M210 138 C 236 172 272 214 298 250 C 270 262 238 256 210 246 C 182 256 150 262 122 250 C 148 214 184 172 210 138 Z" fill="url(#xgT2)"/>
+                  <path d="M210 78 C 228 108 252 140 270 170 C 250 180 228 176 210 168 C 192 176 170 180 150 170 C 168 140 192 108 210 78 Z" fill="url(#xgT1)"/>
+                  <path d="M 84 414 C 130 424 170 414 210 406 C 250 414 290 424 336 414" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+                  <path d="M 110 328 C 150 338 180 330 210 322 C 240 330 270 338 310 328" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".7"/>
+                  <path d="M 140 246 C 168 254 190 248 210 242 C 230 248 252 254 280 246" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".68"/>
+                  <path d="M 164 166 C 182 172 196 168 210 163 C 224 168 238 172 256 166" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".66"/>
+                  <g class="tree-lights">
+                    <circle cx="198" cy="108" r="3.4" fill="#ffd76a" style="animation-delay:.1s"/>
+                    <circle cx="232" cy="148" r="3.4" fill="#ff6b5e" style="animation-delay:.5s"/>
+                    <circle cx="178" cy="192" r="3.4" fill="#8fd3ff" style="animation-delay:.9s"/>
+                    <circle cx="244" cy="218" r="3.4" fill="#ffd76a" style="animation-delay:1.3s"/>
+                    <circle cx="208" cy="236" r="3.4" fill="#ff6b5e" style="animation-delay:.3s"/>
+                    <circle cx="152" cy="278" r="3.4" fill="#ffd76a" style="animation-delay:1.1s"/>
+                    <circle cx="270" cy="284" r="3.4" fill="#8fd3ff" style="animation-delay:.7s"/>
+                    <circle cx="188" cy="300" r="3.4" fill="#ff6b5e" style="animation-delay:1.5s"/>
+                    <circle cx="242" cy="330" r="3.4" fill="#ffd76a" style="animation-delay:.2s"/>
+                    <circle cx="124" cy="374" r="3.4" fill="#ff6b5e" style="animation-delay:1s"/>
+                    <circle cx="298" cy="378" r="3.4" fill="#ffd76a" style="animation-delay:.6s"/>
+                    <circle cx="186" cy="402" r="3.4" fill="#8fd3ff" style="animation-delay:1.4s"/>
+                    <circle cx="238" cy="410" r="3.4" fill="#ff6b5e" style="animation-delay:.4s"/>
+                  </g>
+                  <path class="tree-star" d="M210 22 L218.6 42.2 L240.5 44.3 L224 58.9 L228.9 80.4 L210 69.4 L191.1 80.4 L196 58.9 L179.5 44.3 L201.4 42.2 Z" fill="url(#xgStar)" stroke="#c98a00" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <button class="tree-slot" type="button" data-slot="0" style="left:50%;top:27.2%" aria-label="空位 1"><span class="tree-slot__hint" aria-hidden="true"></span></button>
+                <button class="tree-slot" type="button" data-slot="1" style="left:40%;top:45.1%" aria-label="空位 2"><span class="tree-slot__hint" aria-hidden="true"></span></button>
+                <button class="tree-slot" type="button" data-slot="2" style="left:60%;top:45.1%" aria-label="空位 3"><span class="tree-slot__hint" aria-hidden="true"></span></button>
+                <button class="tree-slot" type="button" data-slot="3" style="left:50%;top:57%" aria-label="空位 4"><span class="tree-slot__hint" aria-hidden="true"></span></button>
+                <button class="tree-slot" type="button" data-slot="4" style="left:31.4%;top:67%" aria-label="空位 5"><span class="tree-slot__hint" aria-hidden="true"></span></button>
+                <button class="tree-slot" type="button" data-slot="5" style="left:68.6%;top:67%" aria-label="空位 6"><span class="tree-slot__hint" aria-hidden="true"></span></button>
+                <button class="tree-slot" type="button" data-slot="6" style="left:50%;top:74.5%" aria-label="空位 7"><span class="tree-slot__hint" aria-hidden="true"></span></button>
+                <button class="tree-slot" type="button" data-slot="7" style="left:38.1%;top:83.4%" aria-label="空位 8"><span class="tree-slot__hint" aria-hidden="true"></span></button>
+                <button class="tree-slot" type="button" data-slot="8" style="left:61.9%;top:83.4%" aria-label="空位 9"><span class="tree-slot__hint" aria-hidden="true"></span></button>
+              </div>
+              <div class="tree-deco__palette" id="treePalette" role="group" aria-label="选择要挂的装饰">
+                <button class="ornament-chip is-active" type="button" data-ornament="can" aria-pressed="true"><img src="assets/img/product-tin.jpg" alt="" width="24" height="24">肚皮味罐头</button>
+                <button class="ornament-chip" type="button" data-ornament="guokui" aria-pressed="false"><img src="assets/img/flatbread.jpg" alt="" width="24" height="24">锅盔</button>
+                <button class="ornament-chip" type="button" data-ornament="dama" aria-pressed="false"><img src="assets/img/horse-xmas.jpg" alt="" width="24" height="24">大马</button>
+                <button class="ornament-chip" type="button" data-ornament="guokui-father" aria-pressed="false"><img src="assets/img/guokui.jpg" alt="" width="24" height="24">郭亏</button>
+                <button class="ornament-chip" type="button" data-ornament="freeman" aria-pressed="false"><img src="assets/img/freeman-xmas.jpg" alt="" width="24" height="24">弗里曼</button>
+                <button class="ornament-chip" type="button" data-ornament="star" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>圣诞星</button>
+              </div>
+              <p class="tree-deco__done" id="treeDone" hidden><svg class="icon" aria-hidden="true"><use href="#i-xmas-tree"></use></svg> 绿化带圣诞树装扮完成！荣哥祝你圣诞节快乐。</p>
+              <div class="tree-deco__actions">
+                <button class="btn btn--ghost btn--sm" type="button" id="treeReset">重新装扮</button>
+                <button class="btn btn--xmas btn--sm" type="button" id="treeAuto">一键挂满</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="xmas-card xmas-card--gift reveal" style="--delay: 100ms">
+            <div class="xmas-card__head">
+              <div>
+                <p class="xmas-card__kicker">02 · 圣诞礼物盒</p>
+                <h3>拆开一份绿化带祝福</h3>
+              </div>
+              <p class="xmas-card__status">已拆 <strong id="giftCount">0</strong> / 3</p>
+            </div>
+            <p class="xmas-card__desc">三个礼物盒，每个里面都藏着一句来自绿化带老熟人的圣诞祝福。点一下就能拆开，拆完可以再拆一轮。</p>
+            <div class="gift-row" id="giftRow">
+              <button class="gift-box" type="button" data-gift="0"><span class="gift-box__icon"><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg></span><span class="gift-box__label">礼物盒 1</span></button>
+              <button class="gift-box" type="button" data-gift="1"><span class="gift-box__icon"><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg></span><span class="gift-box__label">礼物盒 2</span></button>
+              <button class="gift-box" type="button" data-gift="2"><span class="gift-box__icon"><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg></span><span class="gift-box__label">礼物盒 3</span></button>
+            </div>
+            <div class="gift-placeholder" id="giftPlaceholder">
+              <svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg>
+              <span>点一个礼物盒，看看是谁送来的祝福</span>
+            </div>
+            <div class="gift-result" id="giftResult" hidden aria-live="polite">
+              <div class="gift-result__avatar">
+                <img id="giftAvatar" src="assets/img/horse-xmas.jpg" alt="" width="108" height="108">
+                <span class="santa-hat" aria-hidden="true"><svg class="xicon"><use href="#i-santa-hat"></use></svg></span>
+              </div>
+              <div>
+                <p class="gift-result__who" id="giftWho"></p>
+                <p class="gift-result__text" id="giftText"></p>
+              </div>
+            </div>
+            <div class="xmas-card__foot">
+              <p class="xmas-card__note" id="giftNote">每个礼物盒只能拆一次，拆完 3 个可以再来一轮。</p>
+              <button class="btn btn--soft btn--sm" type="button" id="giftReset" hidden>再拆一轮</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="xmas-cta reveal">
+          <div class="xmas-cta__copy">
+            <p class="xmas-cta__kicker">圣诞特供 · 12 月 25–30 日限时上架</p>
+            <h3>圣诞节绿化带：一棵可以吃的小圣诞树</h3>
+            <p>参考价 4 锅盔 / 棵。购买后依次弹出大马、郭亏、山乞的圣诞祝福，并解锁荣哥的圣诞语录。</p>
+          </div>
+          <button class="btn btn--xmas btn--lg" type="button" id="xmasBuyBtn">去买圣诞节绿化带 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
         </div>
       </div>
     </section>
@@ -613,7 +834,7 @@
         <div class="section-head reveal">
           <p class="kicker"><span class="kicker__num">06</span> 产品介绍：绿化带</p>
           <h2 class="section-title" id="productsTitle">一棵绿化带，<br>N 种离谱吃法</h2>
-          <p class="section-lead">从大马饲料到外星特供，总有一款绿化带，让你吃完想竖大拇指。</p>
+          <p class="section-lead">从大马饲料到外星特供，总有一款绿化带，让你吃完想竖大拇指。<span class="xmas-only">圣诞期间，「圣诞节绿化带」限时上架。</span></p>
         </div>
 
         <div class="products__toolbar reveal">
@@ -623,11 +844,41 @@
             <button class="filter-chip" type="button" data-filter="student" aria-pressed="false">学生餐 <span>3</span></button>
             <button class="filter-chip" type="button" data-filter="snack" aria-pressed="false">人类零食 <span>4</span></button>
             <button class="filter-chip" type="button" data-filter="alien" aria-pressed="false">外星特供 <span>1</span></button>
+            <button class="filter-chip filter-chip--xmas xmas-only" type="button" data-filter="xmas" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-xmas-tree"></use></svg>圣诞特供 <span>1</span></button>
           </div>
           <p class="products__count" id="productCount" aria-live="polite">显示 5 款产品</p>
         </div>
 
         <div class="product-grid" id="productGrid">
+          <!-- 圣诞特供 -->
+          <article class="product-card product-card--xmas xmas-only" data-product="p6" data-cats="xmas feed student snack">
+            <div class="product-card__media">
+              <img src="assets/img/product-xmas.jpg" alt="用新鲜绿化带做成的小圣诞树，挂满红金彩球，顶部有一颗金色星星，种在红色花盆里" width="1200" height="1200" loading="lazy">
+              <div class="product-card__badges">
+                <span class="badge badge--xmas">圣诞特供</span>
+                <span class="badge badge--light">一年只上架 6 天</span>
+              </div>
+              <button class="media-zoom" type="button" data-detail="p6" aria-label="查看圣诞节绿化带详情">
+                <svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg>
+              </button>
+            </div>
+            <div class="product-card__body">
+              <p class="product-card__kicker">MERRY CHRISTMAS · 圣诞限定</p>
+              <h3>圣诞节绿化带</h3>
+              <p class="product-card__desc">把绿化带修剪成一棵小圣诞树，挂上彩球和星星，节日气氛直接拉满。圣诞节也要吃圣诞树——买一棵，大马、郭亏、山乞的圣诞祝福和荣哥的圣诞语录一起带走。</p>
+              <ul class="product-card__specs product-card__specs--compact">
+                <li><span>外形</span><strong>小圣诞树（可食用装饰）</strong></li>
+                <li><span>附赠</span><strong>荣哥圣诞语录 + 三条圣诞祝福</strong></li>
+              </ul>
+              <div class="product-card__footer">
+                <span class="product-card__price">参考价 <strong>4 锅盔 / 棵</strong></span>
+                <div class="product-card__actions">
+                  <button class="btn btn--ghost btn--sm" type="button" data-detail="p6">详情</button>
+                  <button class="btn btn--primary btn--sm" type="button" data-add="p6"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>加入采购单</button>
+                </div>
+              </div>
+            </div>
+          </article>
           <!-- 主推产品 -->
           <article class="product-card product-card--featured reveal" data-product="p1" data-cats="feed student snack">
             <div class="product-card__media">
@@ -826,6 +1077,13 @@
                 </tr>
               </thead>
               <tbody>
+                <tr class="xmas-only price-table__xmas">
+                  <th scope="row">圣诞节绿化带 <span class="badge badge--xmas">圣诞特供</span></th>
+                  <td data-label="规格">1 棵（小圣诞树）</td>
+                  <td data-label="参考价"><span class="price-cell"><strong>4 锅盔</strong><small>约 ¥40</small></span></td>
+                  <td data-label="适合对象">全物种 / 圣诞老人</td>
+                  <td data-label="备注">12 月 25–30 日限时上架，附赠荣哥圣诞语录与三条祝福</td>
+                </tr>
                 <tr class="price-table__highlight">
                   <th scope="row">肚皮味绿化带 <span class="badge badge--hot">热销 TOP 1</span></th>
                   <td data-label="规格">1 捆</td>
@@ -1007,7 +1265,7 @@
 
           <aside class="trend-card reveal" style="--delay: 120ms">
             <div class="trend-card__media">
-              <img src="assets/img/horse.jpg" alt="城市草坪上吃草的大马" width="1800" height="1200" loading="lazy">
+              <img src="assets/img/horse.jpg" data-xmas-src="assets/img/horse-xmas.jpg" alt="城市草坪上吃草的大马" width="1800" height="1200" loading="lazy">
               <span class="trend-card__stamp">趋势观察</span>
             </div>
             <div class="trend-card__body">
@@ -1044,7 +1302,7 @@
         <div class="spokesperson__grid">
           <div class="spokesperson__visual reveal">
             <div class="spokesperson__frame">
-              <img src="assets/img/freeman.jpg" alt="应援插画：身穿橙色防护服、戴眼镜的戈登·弗里曼竖起大拇指，另一只手拿着绿化带三明治" width="1400" height="1744" loading="lazy">
+              <img src="assets/img/freeman.jpg" data-xmas-src="assets/img/freeman-xmas.jpg" alt="应援插画：身穿橙色防护服、戴眼镜的戈登·弗里曼竖起大拇指，另一只手拿着绿化带三明治" width="1400" height="1744" loading="lazy">
               <span class="spokesperson__sticker">GORDEN LIKES</span>
               <span class="spokesperson__badge"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg> 吃了都说好</span>
             </div>
@@ -1073,7 +1331,7 @@
               <span>推荐指数 5.0 / 5.0 · 弗里曼本人还没辟谣</span>
             </div>
             <div class="spokesperson__actions">
-              <a class="btn btn--primary btn--lg" href="assets/img/freeman.jpg" download="弗里曼-绿化带应援海报.jpg">领取同款应援海报 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              <a class="btn btn--primary btn--lg" href="assets/img/freeman.jpg" download="弗里曼-绿化带应援海报.jpg" data-xmas-href="assets/img/freeman-xmas.jpg" data-xmas-download="弗里曼-绿化带圣诞应援海报.jpg">领取同款应援海报 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
               <button class="btn btn--ghost btn--lg" type="button" id="endorseBtn">我也要代言</button>
             </div>
           </div>
@@ -1086,22 +1344,42 @@
       <div class="notice__stripe" aria-hidden="true"></div>
       <div class="container">
         <div class="notice__card reveal">
-          <div class="notice__icon" aria-hidden="true">
-            <svg class="icon"><use href="#i-alert"></use></svg>
+          <div class="notice__normal normal-only">
+            <div class="notice__icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-alert"></use></svg>
+            </div>
+            <p class="notice__kicker">！！！郑重提醒！！！</p>
+            <h2 class="notice__title" id="noticeTitle">请城市美化相关工程人员<br>不要再联系我们了！</h2>
+            <div class="notice__stamps" aria-hidden="true">
+              <span>不要再联系我们了！</span>
+              <span>不要再联系我们了！</span>
+              <span>不要再联系我们了！</span>
+            </div>
+            <p class="notice__text">我们的绿化带<strong>仅为食品供应</strong>！不提供美化服务！不要再联系我们了！</p>
+            <div class="notice__actions">
+              <button class="btn btn--dark btn--lg" type="button" id="notCityBtn">我不是城市美化人员</button>
+              <button class="btn btn--danger btn--lg" type="button" id="isCityBtn">我偏要联系</button>
+            </div>
+            <p class="notice__reply" id="noticeReply" role="status" aria-live="polite" hidden></p>
           </div>
-          <p class="notice__kicker">！！！郑重提醒！！！</p>
-          <h2 class="notice__title" id="noticeTitle">请城市美化相关工程人员<br>不要再联系我们了！</h2>
-          <div class="notice__stamps" aria-hidden="true">
-            <span>不要再联系我们了！</span>
-            <span>不要再联系我们了！</span>
-            <span>不要再联系我们了！</span>
+          <div class="notice__xmas xmas-only">
+            <div class="notice__icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-xmas-tree"></use></svg>
+            </div>
+            <p class="notice__kicker">！！！圣诞特别通知！！！</p>
+            <h2 class="notice__title" id="noticeTitleX">算了，这次祝你圣诞快乐！</h2>
+            <div class="notice__stamps" aria-hidden="true">
+              <span>圣诞快乐</span>
+              <span>圣诞快乐</span>
+              <span>圣诞快乐</span>
+            </div>
+            <p class="notice__text">除了来购买<strong>圣诞树</strong>之外不要联系我们！</p>
+            <div class="notice__actions">
+              <button class="btn btn--xmas btn--lg" type="button" id="xmasNoticeBuy">去买圣诞树 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              <button class="btn btn--dark btn--lg" type="button" id="xmasNoticePass">我只是路过</button>
+            </div>
+            <p class="notice__reply" id="xmasNoticeReply" role="status" aria-live="polite" hidden></p>
           </div>
-          <p class="notice__text">我们的绿化带<strong>仅为食品供应</strong>！不提供美化服务！不要再联系我们了！</p>
-          <div class="notice__actions">
-            <button class="btn btn--dark btn--lg" type="button" id="notCityBtn">我不是城市美化人员</button>
-            <button class="btn btn--danger btn--lg" type="button" id="isCityBtn">我偏要联系</button>
-          </div>
-          <p class="notice__reply" id="noticeReply" role="status" aria-live="polite" hidden></p>
         </div>
       </div>
       <div class="notice__stripe notice__stripe--bottom" aria-hidden="true"></div>
@@ -1487,6 +1765,7 @@
         <a href="#products">产品矩阵</a>
         <a href="#pricing">采购价目表</a>
         <a href="#gallery">荣哥图集</a>
+        <a class="xmas-only" href="#xmas">圣诞特供</a>
         <a href="#process">生产流程</a>
       </div>
       <div class="footer__col">
@@ -1583,7 +1862,7 @@
       <div class="viewer__figure" id="viewerFigure">
         <img class="viewer__img" id="viewerImg" src="assets/img/rongge/rg-01.jpg" alt="" width="1600" height="1278" draggable="false">
         <div class="viewer__quote" id="viewerQuote" hidden aria-live="polite">
-          <span class="viewer__quote-label">荣哥语录</span>
+          <span class="viewer__quote-label" id="viewerQuoteLabel">荣哥语录</span>
           <p class="viewer__quote-text" id="viewerQuoteText"></p>
         </div>
       </div>
@@ -1621,6 +1900,25 @@
       </div>
     </div>
   </div>
+
+  <!-- 圣诞特供 · 购买祝福弹窗 -->
+  <div class="modal blessing-modal" id="blessingModal" hidden>
+    <div class="modal__backdrop" data-close-blessing></div>
+    <div class="modal__panel blessing-modal__panel" role="dialog" aria-modal="true" aria-labelledby="blessingTitle">
+      <button class="modal__close icon-btn" type="button" data-close-blessing aria-label="关闭祝福">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <div class="blessing-modal__body" id="blessingBody"></div>
+    </div>
+  </div>
+
+  <!-- 圣诞飘雪 -->
+  <div class="xmas-snow" id="xmasSnow" aria-hidden="true" hidden></div>
+
+  <!-- 下雪开关 -->
+  <button class="snow-toggle" id="snowToggle" type="button" aria-pressed="true" aria-label="切换下雪效果" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg><span id="snowToggleText">下雪中</span>
+  </button>
 
   <!-- 轻提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -16,7 +16,8 @@
     feed: '大马饲料',
     student: '学生餐',
     snack: '人类零食',
-    alien: '外星特供'
+    alien: '外星特供',
+    xmas: '圣诞特供'
   };
 
   var PRODUCTS = {
@@ -114,6 +115,26 @@
         ['参考价', '3 锅盔 / 盒（约 ¥30）'],
         ['采购方式', '面议（支持锅盔抵现）']
       ]
+    },
+    p6: {
+      id: 'p6',
+      name: '圣诞节绿化带',
+      kicker: '圣诞特供 · 一年只上架 6 天',
+      cats: ['xmas', 'feed', 'student', 'snack'],
+      img: 'assets/img/product-xmas.jpg',
+      price: { qk: 4, unit: '锅盔 / 棵', cash: 40 },
+      badges: [{ text: '圣诞特供', cls: 'badge--xmas' }, { text: '限时上架', cls: 'badge--light' }],
+      desc: '把绿化带修剪成一棵小圣诞树，挂上彩球和星星，节日气氛直接拉满。圣诞节也要吃圣诞树——买一棵，大马、郭亏、山乞的圣诞祝福和荣哥的圣诞语录一起带走。',
+      longDesc: '把绿化带修剪成一棵小圣诞树，挂上彩球和星星，节日气氛直接拉满。整棵可食用，花盆除外。圣诞节也要吃圣诞树——购买后依次弹出大马、郭亏、山乞的圣诞祝福，并解锁荣哥的圣诞语录。',
+      specs: [
+        ['口味', '松针清香 + 草本回甘'],
+        ['外形', '小圣诞树（可食用装饰）'],
+        ['适用对象', '全物种 / 圣诞老人'],
+        ['规格', '1 棵 / 1 顿 / 1 个圣诞'],
+        ['参考价', '4 锅盔 / 棵（约 ¥40）'],
+        ['附赠', '荣哥圣诞语录 + 大马 / 郭亏 / 山乞的圣诞祝福'],
+        ['采购方式', '面议（支持锅盔抵现）']
+      ]
     }
   };
 
@@ -123,6 +144,8 @@
     { type: '产品', title: '锅盔夹绿化带', desc: '米面（锅盔）× 绿化带 · 参考价 1 锅盔 / 个', target: '#products', product: 'p3', keywords: '锅盔 米面 夹 绿化带 学生餐 产品 价格' },
     { type: '产品', title: '微重力绿化带', desc: '部分外星人专享 · 参考价 0 锅盔 / 袋', target: '#products', product: 'p4', keywords: '外星 特供 微重力 太空 漂浮 产品 价格 0 锅盔' },
     { type: '产品', title: '课间加餐盒', desc: '狗屁补习班联名 · 参考价 3 锅盔 / 盒', target: '#products', product: 'p5', keywords: '课间 加餐 盒 狗屁补习班 联名 学生餐 产品 价格 锅盔' },
+    { type: '产品', title: '圣诞节绿化带（圣诞特供）', desc: '小圣诞树造型 · 参考价 4 锅盔 / 棵 · 12 月 25–30 日限时上架', target: '#products', product: 'p6', xmas: true, keywords: '圣诞 圣诞节 圣诞树 绿化带 特供 限定 圣诞特供 礼物 4 锅盔 荣哥 圣诞语录 祝福' },
+    { type: '活动', title: '圣诞互动 · 绿化带圣诞树', desc: '装扮绿化带圣诞树、拆礼物盒抽祝福，还有圣诞特供', target: '#xmas', xmas: true, keywords: '圣诞 圣诞节 圣诞树 装扮 装饰 挂饰 礼物盒 拆礼物 祝福 互动 平安夜 倒计时 快乐 圣诞快乐' },
     { type: '公司', title: '公司简介', desc: '成立于公元前 2070 年，城市绿化带的源头公司', target: '#about', keywords: '公司 简介 成立 公元前 2070 10000⁰ 10000º 分店 1 家 外星人 源头 销量 0 条' },
     { type: '业务', title: '学生餐', desc: '肉类（肚皮）、米面（锅盔）、饮品（马尿）与绿化带', target: '#business', keywords: '学生餐 学生 肚皮 锅盔 马尿 菜品 营养 健康 食堂' },
     { type: '业务', title: '大马饲料', desc: '大马的绿化带口粮，合约规定甲方自费购买', target: '#business', keywords: '大马 饲料 马 自费 购买 合约 啃食 路边 主营业务 大麻' },
@@ -208,7 +231,8 @@
     var cartOpen = $('#cartDrawer').classList.contains('is-open');
     var viewerOpen = $('#ronggeViewer') && !$('#ronggeViewer').hidden;
     var bonusOpen = $('#bonusModal') && !$('#bonusModal').hidden;
-    doc.body.classList.toggle('no-scroll', searchOpen || modalOpen || cartOpen || viewerOpen || bonusOpen);
+    var blessingOpen = $('#blessingModal') && !$('#blessingModal').hidden;
+    doc.body.classList.toggle('no-scroll', searchOpen || modalOpen || cartOpen || viewerOpen || bonusOpen || blessingOpen);
   }
 
   function scrollToEl(el) {
@@ -265,7 +289,7 @@
       faq: '#faq',
       contact: '#faq'
     };
-    var sections = ['home', 'about', 'business', 'partner', 'gallery', 'products', 'pricing', 'process', 'history', 'spokesperson', 'notice', 'glossary', 'faq', 'contact']
+    var sections = ['home', 'about', 'business', 'partner', 'gallery', 'xmas', 'products', 'pricing', 'process', 'history', 'spokesperson', 'notice', 'glossary', 'faq', 'contact']
       .map(function (id) { return doc.getElementById(id); })
       .filter(Boolean);
     var ticking = false;
@@ -445,6 +469,7 @@
     if (!q) return [];
     var tokens = q.split(/\s+/).filter(Boolean);
     return SEARCH_INDEX.filter(function (item) {
+      if (item.xmas && !xmasOn) return false;
       var haystack = (item.title + ' ' + item.desc + ' ' + item.keywords + ' ' + item.type).toLowerCase();
       return tokens.every(function (token) { return haystack.indexOf(token) !== -1; });
     });
@@ -462,7 +487,8 @@
     '提醒': 'i-alert',
     '业务': 'i-utensils',
     '人物': 'i-users',
-    '附赠': 'i-image'
+    '附赠': 'i-image',
+    '活动': 'i-xmas-tree'
   };
 
   function resultMarkup(item) {
@@ -791,14 +817,26 @@
     });
     var cards = $$('.product-card');
     var shown = 0;
+    var counts = { all: 0 };
     cards.forEach(function (card) {
+      var isXmasCard = card.classList.contains('xmas-only');
+      if (isXmasCard && !xmasOn) {
+        card.hidden = true;
+        return;
+      }
       var cats = (card.dataset.cats || '').split(' ');
+      counts.all += 1;
+      cats.forEach(function (c) { counts[c] = (counts[c] || 0) + 1; });
       var match = currentFilter === 'all' || cats.indexOf(currentFilter) !== -1;
       card.hidden = !match;
       if (match) {
         shown += 1;
         card.classList.add('is-visible');
       }
+    });
+    filterChips.forEach(function (chip) {
+      var span = chip.querySelector('span');
+      if (span) span.textContent = String(counts[chip.dataset.filter] || 0);
     });
     if (productCount) productCount.textContent = '显示 ' + shown + ' 款产品';
     if (productEmpty) productEmpty.hidden = shown !== 0;
@@ -971,6 +1009,10 @@
     renderCart();
     updateCartBadge(true);
     toast('已加入采购单：' + p.name + ' ×1');
+    if (id === 'p6') {
+      markXmasTreeBought();
+      window.setTimeout(openBlessingSequence, 360);
+    }
   }
 
   function openCart(trigger) {
@@ -1314,14 +1356,16 @@
 
   function showQuote() {
     if (!viewerQuote || !viewerQuoteText || !viewer || viewer.hidden) return;
-    var idx = Math.floor(Math.random() * RONGGE_QUOTES.length);
+    var pool = currentRonggeQuotes();
+    var idx = Math.floor(Math.random() * pool.length);
     var guard = 0;
-    while (RONGGE_QUOTES.length > 1 && idx === lastQuote && guard < 12) {
-      idx = Math.floor(Math.random() * RONGGE_QUOTES.length);
+    while (pool.length > 1 && idx === lastQuote && guard < 12) {
+      idx = Math.floor(Math.random() * pool.length);
       guard += 1;
     }
     lastQuote = idx;
-    viewerQuoteText.textContent = RONGGE_QUOTES[idx];
+    viewerQuoteText.textContent = pool[idx];
+    if (viewerQuoteLabel) viewerQuoteLabel.textContent = (xmasOn && xmasTreeBought) ? '荣哥圣诞语录' : '荣哥语录';
     viewerQuote.hidden = false;
     viewerQuote.classList.remove('is-pop');
     void viewerQuote.offsetWidth;
@@ -1471,6 +1515,518 @@
     }
   })();
 
+  /* ---------- 圣诞节主题：时间状态 / 装饰 / 互动 ---------- */
+  var XMAS_BAR_KEY = 'greenbelt-xmas-bar-dismissed';
+  var XMAS_TREE_KEY = 'greenbelt-xmas-tree-bought';
+  var XMAS_SNOW_KEY = 'greenbelt-xmas-snow';
+  var RONGGE_XMAS_QUOTES = [
+    '荣哥祝你圣诞节快乐',
+    '祝你考得上普高',
+    '祝你态度良好',
+    '圣诞快乐，态度决定你的高度',
+    '圣诞节也要好好学习',
+    '你学什么？学圣诞快乐',
+    '只管努力，圣诞老人只管送礼',
+    '你这个态度，怎么过好这个圣诞',
+    '圣诞快乐，普高见',
+    '你学什么狗屁，先吃棵圣诞树',
+    '祝你圣诞快乐，考得上普高，态度良好',
+    '圣诞节也要吃圣诞树'
+  ];
+  var XMAS_BLESSINGS = [
+    { who: '大马', role: '狗屁补习班唯一指定接送马', img: 'assets/img/horse-xmas.jpg', text: '圣诞节也要吃圣诞树' },
+    { who: '郭亏', role: '锅盔之父 · 狗屁补习班创始人', img: 'assets/img/guokui.jpg', text: '祝你圣诞吃锅盔' },
+    { who: '山乞', role: '绿化带创始人 · 荣哥专属画师', img: 'assets/img/jiashan.jpg', text: '你过狗屁圣诞' }
+  ];
+  var GIFT_BLESSINGS = [
+    { who: '大马', img: 'assets/img/horse-xmas.jpg', text: '圣诞节也要吃圣诞树！' },
+    { who: '郭亏', img: 'assets/img/guokui.jpg', text: '祝你圣诞吃锅盔！' },
+    { who: '山乞', img: 'assets/img/jiashan.jpg', text: '你过狗屁圣诞！' },
+    { who: '荣哥', img: 'assets/img/rongge/rg-02-thumb.jpg', text: '荣哥祝你圣诞节快乐，态度决定你的高度！' },
+    { who: '荣哥', img: 'assets/img/rongge/rg-02-thumb.jpg', text: '祝你考得上普高，圣诞快乐！' },
+    { who: '弗里曼', img: 'assets/img/freeman-xmas.jpg', text: '圣诞快乐！吃完圣诞树，可以干 114514 个联合军。' },
+    { who: '狗屁补习班', img: 'assets/img/logo-goupi.png', text: '狗屁补习班官网圣诞活动已上线，圣诞也要来补课。' },
+    { who: '肚皮味绿化带', img: 'assets/img/product-tin.jpg', text: '圣诞树下挂满肚皮味，量大管饱。' },
+    { who: '大马', img: 'assets/img/horse-xmas.jpg', text: '今晚我拉雪橇，记得多喂两根胡萝卜。' }
+  ];
+  var TREE_ORNAMENTS = {
+    can: { name: '肚皮味罐头', img: 'assets/img/product-tin.jpg' },
+    guokui: { name: '锅盔', img: 'assets/img/flatbread.jpg' },
+    dama: { name: '大马', img: 'assets/img/horse-xmas.jpg' },
+    'guokui-father': { name: '郭亏', img: 'assets/img/guokui.jpg' },
+    freeman: { name: '弗里曼', img: 'assets/img/freeman-xmas.jpg' },
+    star: { name: '圣诞星', star: true }
+  };
+
+  var xmasState = 'off';
+  var xmasOn = false;
+  var xmasTreeBought = false;
+  var snowPref = true;
+  var barDismissedFor = '';
+  var xmasCountdownTimer = null;
+  var xmasBoundaryTimer = null;
+  var viewerQuoteLabel = $('#viewerQuoteLabel');
+  var blessingModal = $('#blessingModal');
+  var blessingBody = $('#blessingBody');
+  var blessingIdx = 0;
+  var blessingTimer = null;
+  var blessingTrigger = null;
+  var treeSelected = 'can';
+  var treeSlots = [];
+  var giftRound = [];
+  var giftOpened = 0;
+
+  try { xmasTreeBought = window.localStorage.getItem(XMAS_TREE_KEY) === '1'; } catch (err) { xmasTreeBought = false; }
+  try { snowPref = window.localStorage.getItem(XMAS_SNOW_KEY) !== '0'; } catch (err) { snowPref = true; }
+  try { barDismissedFor = window.sessionStorage.getItem(XMAS_BAR_KEY) || ''; } catch (err) { barDismissedFor = ''; }
+
+  function xmasParam() {
+    var m = /[?&]xmas=([^&#]+)/.exec(window.location.search || '');
+    return m ? decodeURIComponent(m[1]).toLowerCase() : '';
+  }
+
+  function computeXmasState(now) {
+    var override = xmasParam();
+    if (override === '1' || override === 'on' || override === 'xmas') return 'xmas';
+    if (override === 'eve' || override === '24') return 'eve';
+    if (override === '0' || override === 'off') return 'off';
+    var y = now.getFullYear();
+    var t = now.getTime();
+    var eve = new Date(y, 11, 24, 0, 0, 0).getTime();
+    var day = new Date(y, 11, 25, 0, 0, 0).getTime();
+    var end = new Date(y, 11, 31, 0, 0, 0).getTime();
+    if (t >= day && t < end) return 'xmas';
+    if (t >= eve && t < day) return 'eve';
+    return 'off';
+  }
+
+  function currentRonggeQuotes() {
+    return (xmasOn && xmasTreeBought) ? RONGGE_XMAS_QUOTES : RONGGE_QUOTES;
+  }
+
+  function updateGalleryXmasBadge() {
+    var badge = $('#galleryXmasBadge');
+    if (badge) badge.hidden = !(xmasOn && xmasTreeBought);
+  }
+
+  function markXmasTreeBought() {
+    if (xmasTreeBought) return;
+    xmasTreeBought = true;
+    try { window.localStorage.setItem(XMAS_TREE_KEY, '1'); } catch (err) { /* 忽略 */ }
+    updateGalleryXmasBadge();
+  }
+
+  function swapXmasImages(on) {
+    $$('img[data-xmas-src]').forEach(function (img) {
+      if (on) {
+        if (!img.dataset.normalSrc) img.dataset.normalSrc = img.getAttribute('src');
+        img.setAttribute('src', img.dataset.xmasSrc);
+      } else if (img.dataset.normalSrc) {
+        img.setAttribute('src', img.dataset.normalSrc);
+      }
+    });
+    $$('a[data-xmas-href]').forEach(function (a) {
+      if (on) {
+        if (!a.dataset.normalHref) {
+          a.dataset.normalHref = a.getAttribute('href');
+          a.dataset.normalDownload = a.getAttribute('download') || '';
+        }
+        a.setAttribute('href', a.dataset.xmasHref);
+        if (a.dataset.xmasDownload) a.setAttribute('download', a.dataset.xmasDownload);
+      } else if (a.dataset.normalHref) {
+        a.setAttribute('href', a.dataset.normalHref);
+        if (a.dataset.normalDownload) a.setAttribute('download', a.dataset.normalDownload);
+      }
+    });
+  }
+
+  /* 飘雪 */
+  function buildSnow() {
+    var snow = $('#xmasSnow');
+    if (!snow || snow.dataset.built === '1') return;
+    snow.dataset.built = '1';
+    var count = window.innerWidth < 700 ? 18 : 34;
+    var html = '';
+    for (var i = 0; i < count; i++) {
+      var size = (Math.random() * 6 + 4).toFixed(1);
+      html += '<i class="snowflake" style="--x:' + (Math.random() * 100).toFixed(1) + '%;--size:' + size + 'px;--dur:' + (Math.random() * 10 + 9).toFixed(1) + 's;--delay:-' + (Math.random() * 18).toFixed(1) + 's;--drift:' + (Math.random() * 90 - 45).toFixed(0) + 'px;--op:' + (Math.random() * .5 + .35).toFixed(2) + '"></i>';
+    }
+    snow.innerHTML = html;
+  }
+
+  function updateSnow() {
+    var show = xmasOn && snowPref && !reduceMotion;
+    var snow = $('#xmasSnow');
+    if (snow) {
+      buildSnow();
+      snow.hidden = !show;
+    }
+    var btn = $('#snowToggle');
+    if (btn) {
+      btn.hidden = !xmasOn || reduceMotion;
+      btn.classList.toggle('is-off', !snowPref);
+      btn.setAttribute('aria-pressed', String(snowPref));
+      var t = $('#snowToggleText');
+      if (t) t.textContent = snowPref ? '下雪中' : '雪停了';
+    }
+  }
+
+  /* 平安夜倒计时 */
+  function startXmasCountdown() {
+    var el = $('#xmasCountdown');
+    if (!el) return;
+    var preview = xmasParam() === 'eve' || xmasParam() === '24';
+    function tick() {
+      var now = new Date();
+      var target;
+      if (preview) {
+        target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0).getTime();
+      } else {
+        target = new Date(now.getFullYear(), 11, 25, 0, 0, 0).getTime();
+      }
+      var diff = target - now.getTime();
+      if (diff <= 0) {
+        if (!preview) applyXmasState(computeXmasState(new Date()));
+        else el.textContent = '00:00:00';
+        return;
+      }
+      var h = Math.floor(diff / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      el.textContent = pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+    }
+    tick();
+    xmasCountdownTimer = window.setInterval(tick, 1000);
+  }
+
+  function scheduleXmasBoundary() {
+    window.clearTimeout(xmasBoundaryTimer);
+    if (xmasParam()) return;
+    var now = new Date();
+    var y = now.getFullYear();
+    var points = [new Date(y, 11, 24), new Date(y, 11, 25), new Date(y, 11, 31), new Date(y + 1, 11, 24)];
+    var next = null;
+    for (var i = 0; i < points.length; i++) {
+      if (points[i].getTime() > now.getTime()) { next = points[i]; break; }
+    }
+    if (!next) return;
+    var delay = Math.min(next.getTime() - now.getTime() + 400, 2147483000);
+    xmasBoundaryTimer = window.setTimeout(function () {
+      applyXmasState(computeXmasState(new Date()));
+    }, delay);
+  }
+
+  function applyXmasState(state) {
+    xmasState = state;
+    xmasOn = state === 'xmas';
+    root.classList.toggle('xmas-on', xmasOn);
+    root.classList.toggle('xmas-eve', state === 'eve');
+    var bar = $('#xmasBar');
+    if (bar) bar.hidden = state === 'off' || barDismissedFor === state;
+    var hv = $('#heroVisual');
+    if (hv) hv.setAttribute('aria-label', xmasOn ? '圣诞树与公司数据' : '绿色地球与公司数据');
+    var noticeSec = $('#notice');
+    if (noticeSec) noticeSec.setAttribute('aria-labelledby', xmasOn ? 'noticeTitleX' : 'noticeTitle');
+    swapXmasImages(xmasOn);
+    setFilter(currentFilter, true);
+    updateGalleryXmasBadge();
+    updateSnow();
+    window.clearInterval(xmasCountdownTimer);
+    xmasCountdownTimer = null;
+    if (state === 'eve') startXmasCountdown();
+    scheduleXmasBoundary();
+  }
+
+  /* 圣诞特供祝福弹窗：大马 → 郭亏 → 山乞 依次弹出 */
+  function openBlessingSequence() {
+    if (!blessingModal || !blessingBody) return;
+    blessingTrigger = doc.activeElement;
+    blessingIdx = 0;
+    blessingModal.hidden = false;
+    syncScrollLock();
+    renderBlessing();
+  }
+
+  function closeBlessing(restoreFocus) {
+    if (!blessingModal || blessingModal.hidden) return;
+    window.clearTimeout(blessingTimer);
+    blessingModal.hidden = true;
+    syncScrollLock();
+    if (restoreFocus !== false && blessingTrigger && typeof blessingTrigger.focus === 'function') blessingTrigger.focus();
+  }
+
+  function renderBlessing() {
+    window.clearTimeout(blessingTimer);
+    if (blessingIdx < XMAS_BLESSINGS.length) {
+      var b = XMAS_BLESSINGS[blessingIdx];
+      var dots = '';
+      for (var i = 0; i < XMAS_BLESSINGS.length; i++) dots += '<i class="' + (i <= blessingIdx ? 'is-on' : '') + '"></i>';
+      blessingBody.innerHTML =
+        '<p class="blessing__kicker">圣诞节绿化带 · 随单附赠祝福 <b>' + (blessingIdx + 1) + '</b> / ' + XMAS_BLESSINGS.length + '</p>' +
+        '<div class="blessing__avatar"><img src="' + b.img + '" alt="' + b.who + '" width="208" height="208"><span class="santa-hat" aria-hidden="true">' + icon('i-santa-hat') + '</span></div>' +
+        '<h2 class="blessing__who" id="blessingTitle">' + b.who + '</h2>' +
+        '<p class="blessing__role">' + b.role + '</p>' +
+        '<blockquote class="blessing__quote">“' + b.text + '”</blockquote>' +
+        '<div class="blessing__dots" aria-hidden="true">' + dots + '</div>' +
+        '<div class="blessing__actions"><button class="btn btn--xmas btn--lg" type="button" data-blessing-next>' + (blessingIdx === XMAS_BLESSINGS.length - 1 ? '收下全部祝福' : '下一条祝福') + ' ' + icon('i-arrow-right') + '</button></div>';
+      openFocus(blessingModal, '[data-blessing-next]');
+      blessingTimer = window.setTimeout(nextBlessing, 2800);
+    } else {
+      var list = XMAS_BLESSINGS.map(function (x) {
+        return '<li><img src="' + x.img + '" alt="" width="42" height="42"><span>' + x.who + '</span><strong>' + x.text + '</strong></li>';
+      }).join('');
+      blessingBody.innerHTML =
+        '<p class="blessing__kicker">三份圣诞祝福已送达</p>' +
+        '<h2 class="blessing__who" id="blessingTitle">圣诞快乐！</h2>' +
+        '<ul class="blessing__list">' + list + '</ul>' +
+        '<div class="blessing__unlock">' + icon('i-xmas-star') + '<span><strong>荣哥圣诞语录已解锁。</strong>' + (galleryUnlocked ? '去「荣哥图集」点开任意一幅，听听荣哥的圣诞祝福。' : '结算任意一笔采购单解锁《荣哥图集》后，点开任意一幅，就能听到荣哥的圣诞祝福。') + '</span></div>' +
+        '<div class="blessing__actions">' +
+        '<button class="btn btn--xmas btn--lg" type="button" data-blessing-gallery>' + (galleryUnlocked ? '去荣哥图集听圣诞语录' : '去荣哥图集') + '</button>' +
+        '<button class="btn btn--ghost btn--lg" type="button" data-close-blessing>收下祝福</button>' +
+        '</div>';
+      openFocus(blessingModal, '[data-blessing-gallery]');
+    }
+  }
+
+  function nextBlessing() {
+    window.clearTimeout(blessingTimer);
+    if (blessingIdx >= XMAS_BLESSINGS.length) {
+      closeBlessing(true);
+      return;
+    }
+    blessingIdx += 1;
+    renderBlessing();
+  }
+
+  /* 绿化带圣诞树装扮 */
+  function renderTreeSlots(justIndex) {
+    var slots = $$('.tree-slot');
+    var filled = 0;
+    slots.forEach(function (slot, i) {
+      var key = treeSlots[i];
+      var orn = key ? TREE_ORNAMENTS[key] : null;
+      slot.classList.toggle('is-filled', !!orn);
+      if (orn) filled += 1;
+      if (orn) {
+        slot.innerHTML = orn.star
+          ? '<svg class="xicon tree-slot__star" aria-hidden="true"><use href="#i-xmas-star"></use></svg>'
+          : '<img src="' + orn.img + '" alt="" width="52" height="52">';
+        slot.setAttribute('aria-label', '第 ' + (i + 1) + ' 个位置：已挂' + orn.name + '，点击取下');
+        slot.setAttribute('aria-pressed', 'true');
+      } else {
+        slot.innerHTML = '<span class="tree-slot__hint" aria-hidden="true"></span>';
+        slot.setAttribute('aria-label', '空位 ' + (i + 1) + '，点击挂上' + TREE_ORNAMENTS[treeSelected].name);
+        slot.setAttribute('aria-pressed', 'false');
+      }
+      if (justIndex === i && orn) {
+        slot.classList.remove('is-new');
+        void slot.offsetWidth;
+        slot.classList.add('is-new');
+      }
+    });
+    var countEl = $('#treeCount');
+    if (countEl) countEl.textContent = String(filled);
+    var done = $('#treeDone');
+    var stage = $('#treeStage');
+    var complete = filled === slots.length && slots.length > 0;
+    if (done) done.hidden = !complete;
+    if (stage) stage.classList.toggle('is-complete', complete);
+    return { filled: filled, complete: complete, total: slots.length };
+  }
+
+  function treeSlotClick(i) {
+    var before = renderTreeSlots(-1);
+    if (treeSlots[i]) {
+      treeSlots[i] = null;
+      renderTreeSlots(-1);
+      return;
+    }
+    treeSlots[i] = treeSelected;
+    var after = renderTreeSlots(i);
+    if (after.complete && !before.complete) {
+      toast('绿化带圣诞树装扮完成！荣哥祝你圣诞节快乐');
+    }
+  }
+
+  function treeReset() {
+    treeSlots = [];
+    renderTreeSlots(-1);
+  }
+
+  function treeAuto() {
+    var order = ['can', 'guokui', 'dama', 'star', 'freeman', 'guokui-father', 'guokui', 'can', 'star'];
+    var before = renderTreeSlots(-1);
+    var k = 0;
+    for (var i = 0; i < treeSlots.length; i++) {
+      if (!treeSlots[i]) {
+        treeSlots[i] = order[(i + k) % order.length];
+        k += 1;
+      }
+    }
+    var after = renderTreeSlots(-1);
+    if (after.complete && !before.complete) {
+      toast('绿化带圣诞树装扮完成！荣哥祝你圣诞节快乐');
+    }
+  }
+
+  /* 圣诞礼物盒 */
+  function newGiftRound() {
+    var pool = GIFT_BLESSINGS.map(function (_, i) { return i; });
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
+    }
+    giftRound = pool.slice(0, 3);
+    giftOpened = 0;
+    $$('.gift-box').forEach(function (box) {
+      box.classList.remove('is-open');
+      box.disabled = false;
+      var label = box.querySelector('.gift-box__label');
+      if (label) label.textContent = '礼物盒 ' + (Number(box.dataset.gift) + 1);
+    });
+    var countEl = $('#giftCount');
+    if (countEl) countEl.textContent = '0';
+    var result = $('#giftResult');
+    if (result) result.hidden = true;
+    var ph = $('#giftPlaceholder');
+    if (ph) ph.hidden = false;
+    var reset = $('#giftReset');
+    if (reset) reset.hidden = true;
+    var note = $('#giftNote');
+    if (note) note.textContent = '每个礼物盒只能拆一次，拆完 3 个可以再来一轮。';
+  }
+
+  function openGiftBox(box) {
+    if (!box || box.classList.contains('is-open') || giftOpened >= 3) return;
+    var idx = giftRound[giftOpened];
+    var b = GIFT_BLESSINGS[idx];
+    giftOpened += 1;
+    box.classList.add('is-open');
+    box.disabled = true;
+    var label = box.querySelector('.gift-box__label');
+    if (label) label.textContent = '已拆开';
+    var countEl = $('#giftCount');
+    if (countEl) countEl.textContent = String(giftOpened);
+    var ph = $('#giftPlaceholder');
+    if (ph) ph.hidden = true;
+    var result = $('#giftResult');
+    if (result) {
+      var avatar = $('#giftAvatar');
+      var who = $('#giftWho');
+      var text = $('#giftText');
+      if (avatar) { avatar.src = b.img; avatar.alt = b.who; }
+      if (who) who.textContent = b.who + ' 的圣诞祝福';
+      if (text) text.textContent = '“' + b.text + '”';
+      result.hidden = true;
+      void result.offsetWidth;
+      result.hidden = false;
+    }
+    if (giftOpened >= 3) {
+      var reset = $('#giftReset');
+      if (reset) reset.hidden = false;
+      var note = $('#giftNote');
+      if (note) note.textContent = '三个礼物盒都拆完啦，点「再拆一轮」换一批祝福。';
+    }
+  }
+
+  (function initXmas() {
+    // 圣诞树挂位
+    treeSlots = $$('.tree-slot').map(function () { return null; });
+    $$('.tree-slot').forEach(function (slot) {
+      slot.addEventListener('click', function () { treeSlotClick(Number(slot.dataset.slot)); });
+    });
+    $$('.ornament-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        treeSelected = chip.dataset.ornament;
+        $$('.ornament-chip').forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', String(on));
+        });
+        renderTreeSlots(-1);
+      });
+    });
+    var treeResetBtn = $('#treeReset');
+    if (treeResetBtn) treeResetBtn.addEventListener('click', treeReset);
+    var treeAutoBtn = $('#treeAuto');
+    if (treeAutoBtn) treeAutoBtn.addEventListener('click', treeAuto);
+
+    // 礼物盒
+    newGiftRound();
+    $$('.gift-box').forEach(function (box) {
+      box.addEventListener('click', function () { openGiftBox(box); });
+    });
+    var giftResetBtn = $('#giftReset');
+    if (giftResetBtn) giftResetBtn.addEventListener('click', newGiftRound);
+
+    // 圣诞特供 CTA / 提醒按钮
+    var xmasBuyBtn = $('#xmasBuyBtn');
+    if (xmasBuyBtn) xmasBuyBtn.addEventListener('click', goToXmasProduct);
+    var xmasNoticeBuy = $('#xmasNoticeBuy');
+    if (xmasNoticeBuy) xmasNoticeBuy.addEventListener('click', goToXmasProduct);
+    var xmasNoticePass = $('#xmasNoticePass');
+    if (xmasNoticePass) {
+      xmasNoticePass.addEventListener('click', function () {
+        var reply = $('#xmasNoticeReply');
+        if (!reply) return;
+        reply.textContent = '那就祝你圣诞快乐！圣诞树在那边，路过也可以顺手买一棵。';
+        reply.hidden = false;
+      });
+    }
+
+    // 顶栏关闭
+    $$('[data-xmas-dismiss]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        barDismissedFor = xmasState;
+        try { window.sessionStorage.setItem(XMAS_BAR_KEY, xmasState); } catch (err) { /* 忽略 */ }
+        var bar = $('#xmasBar');
+        if (bar) bar.hidden = true;
+      });
+    });
+
+    // 下雪开关
+    var snowBtn = $('#snowToggle');
+    if (snowBtn) {
+      snowBtn.addEventListener('click', function () {
+        snowPref = !snowPref;
+        try { window.localStorage.setItem(XMAS_SNOW_KEY, snowPref ? '1' : '0'); } catch (err) { /* 忽略 */ }
+        updateSnow();
+        toast(snowPref ? '下雪了，圣诞快乐！' : '雪停了');
+      });
+    }
+
+    // 祝福弹窗内交互
+    doc.addEventListener('click', function (e) {
+      if (e.target.closest('[data-blessing-next]')) {
+        nextBlessing();
+        return;
+      }
+      if (e.target.closest('[data-close-blessing]')) {
+        closeBlessing(true);
+        return;
+      }
+      if (e.target.closest('[data-blessing-gallery]')) {
+        closeBlessing(false);
+        var g = $('#gallery');
+        if (g) g.scrollIntoView({ behavior: 'auto', block: 'start' });
+        if (galleryUnlocked) openViewer(0, null);
+        else toast('先去采购单结算，解锁《荣哥图集》就能听到荣哥圣诞语录');
+      }
+    });
+
+    applyXmasState(computeXmasState(new Date()));
+  })();
+
+  function goToXmasProduct() {
+    if (!xmasOn) return;
+    setFilter('all', true);
+    highlightProduct('p6');
+    scrollToSelector('#products');
+    toast('圣诞特供在第一个：圣诞节绿化带');
+  }
+
   /* ---------- 全局键盘：Esc 关闭浮层 + 焦点循环 ---------- */
   doc.addEventListener('keydown', function (e) {
     var modalOpen = productModal && !productModal.hidden;
@@ -1478,6 +2034,7 @@
     var cartOpen = cartDrawer && cartDrawer.classList.contains('is-open');
     var viewerOpen = viewer && !viewer.hidden;
     var bonusOpen = bonusModal && !bonusModal.hidden;
+    var blessingOpen = blessingModal && !blessingModal.hidden;
 
     if (viewerOpen) {
       if (e.key === 'Escape') {
@@ -1511,6 +2068,11 @@
         closeViewer(true);
         return;
       }
+      if (blessingOpen) {
+        e.preventDefault();
+        closeBlessing(true);
+        return;
+      }
       if (bonusOpen) {
         e.preventDefault();
         closeBonusModal(true);
@@ -1535,6 +2097,7 @@
 
     if (e.key === 'Tab') {
       if (viewerOpen) trapFocus(e, viewer);
+      else if (blessingOpen) trapFocus(e, blessingModal.querySelector('.modal__panel'));
       else if (bonusOpen) trapFocus(e, bonusModal.querySelector('.modal__panel'));
       else if (modalOpen) trapFocus(e, productModal.querySelector('.modal__panel'));
       else if (searchOpen) trapFocus(e, searchOverlay.querySelector('.search-overlay__panel'));
