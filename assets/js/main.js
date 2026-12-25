@@ -125,7 +125,7 @@
       price: { qk: 4, unit: '锅盔 / 棵', cash: 40 },
       badges: [{ text: '圣诞特供', cls: 'badge--xmas' }, { text: '限时上架', cls: 'badge--light' }],
       desc: '把绿化带修剪成一棵小圣诞树，挂上彩球和星星，节日气氛直接拉满。圣诞节也要吃圣诞树——买一棵，大马、郭亏、山乞的圣诞祝福和荣哥的圣诞语录一起带走。',
-      longDesc: '把绿化带修剪成一棵小圣诞树，挂上彩球和星星，节日气氛直接拉满。整棵可食用，花盆除外。圣诞节也要吃圣诞树——购买后依次弹出大马、郭亏、山乞的圣诞祝福，并解锁荣哥的圣诞语录。',
+      longDesc: '把绿化带修剪成一棵小圣诞树，挂上彩球和星星，节日气氛直接拉满。整棵可食用，花盆除外。圣诞节也要吃圣诞树——下单结算后依次弹出大马、郭亏、山乞的圣诞祝福，并解锁荣哥的圣诞语录。',
       specs: [
         ['口味', '松针清香 + 草本回甘'],
         ['外形', '小圣诞树（可食用装饰）'],
@@ -1009,10 +1009,6 @@
     renderCart();
     updateCartBadge(true);
     toast('已加入采购单：' + p.name + ' ×1');
-    if (id === 'p6') {
-      markXmasTreeBought();
-      window.setTimeout(openBlessingSequence, 360);
-    }
   }
 
   function openCart(trigger) {
@@ -1076,9 +1072,16 @@
       if (e.target.closest('[data-checkout]')) {
         checkoutDone = true;
         var newlyUnlocked = unlockGallery();
+        var hasXmasTree = cart.has('p6');
+        pendingBonusAfterBlessing = newlyUnlocked && hasXmasTree;
         renderCart();
         openFocus(cartDrawer, '[data-continue]');
-        if (newlyUnlocked) {
+        if (hasXmasTree) {
+          markXmasTreeBought();
+          window.setTimeout(function () {
+            openBlessingSequence($('[data-continue]', cartDrawer));
+          }, 420);
+        } else if (newlyUnlocked) {
           window.setTimeout(function () {
             openBonusModal($('[data-continue]', cartDrawer));
           }, 420);
@@ -1571,6 +1574,7 @@
   var blessingIdx = 0;
   var blessingTimer = null;
   var blessingTrigger = null;
+  var pendingBonusAfterBlessing = false;
   var treeSelected = 'can';
   var treeSlots = [];
   var giftRound = [];
@@ -1738,9 +1742,9 @@
   }
 
   /* 圣诞特供祝福弹窗：大马 → 郭亏 → 山乞 依次弹出 */
-  function openBlessingSequence() {
+  function openBlessingSequence(trigger) {
     if (!blessingModal || !blessingBody) return;
-    blessingTrigger = doc.activeElement;
+    blessingTrigger = trigger || doc.activeElement;
     blessingIdx = 0;
     blessingModal.hidden = false;
     syncScrollLock();
@@ -1753,6 +1757,12 @@
     blessingModal.hidden = true;
     syncScrollLock();
     if (restoreFocus !== false && blessingTrigger && typeof blessingTrigger.focus === 'function') blessingTrigger.focus();
+    if (pendingBonusAfterBlessing) {
+      pendingBonusAfterBlessing = false;
+      window.setTimeout(function () {
+        openBonusModal($('[data-continue]', cartDrawer) || blessingTrigger);
+      }, 260);
+    }
   }
 
   function renderBlessing() {
@@ -2008,7 +2018,9 @@
         return;
       }
       if (e.target.closest('[data-blessing-gallery]')) {
+        pendingBonusAfterBlessing = false;
         closeBlessing(false);
+        if (cartDrawer && cartDrawer.classList.contains('is-open')) closeCart(false);
         var g = $('#gallery');
         if (g) g.scrollIntoView({ behavior: 'auto', block: 'start' });
         if (galleryUnlocked) openViewer(0, null);

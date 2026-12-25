@@ -7713,53 +7713,23 @@ html.xmas-on .eyebrow-pill .pulse-dot {
 .tree-globe {
   position: relative;
   z-index: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
   width: 86%;
   aspect-ratio: 1;
   overflow: hidden;
   border: 8px solid rgba(255, 255, 255, .94);
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 20% 22%, rgba(255, 255, 255, .85) 0 1.4px, transparent 1.9px),
-    radial-gradient(circle at 76% 16%, rgba(255, 255, 255, .75) 0 1.6px, transparent 2.1px),
-    radial-gradient(circle at 85% 38%, rgba(255, 255, 255, .6) 0 1.3px, transparent 1.8px),
-    radial-gradient(circle at 14% 44%, rgba(255, 255, 255, .6) 0 1.3px, transparent 1.8px),
-    radial-gradient(circle at 68% 72%, rgba(255, 255, 255, .5) 0 1.2px, transparent 1.7px),
-    radial-gradient(circle at 50% 32%, #2f7250 0%, #164430 44%, #0a2619 78%, #061710 100%);
-  box-shadow: 0 34px 74px rgba(8, 60, 35, .34), 0 0 0 1px rgba(212, 42, 42, .16), inset 0 0 46px rgba(255, 236, 190, .16);
+  background: #0a2619;
+  box-shadow: 0 34px 74px rgba(8, 60, 35, .34), 0 0 0 1px rgba(212, 42, 42, .16), inset 0 0 46px rgba(255, 236, 190, .12);
   animation: float 7s ease-in-out infinite;
 }
 
-.tree-globe::after {
-  content: '';
+.tree-globe__img {
   position: absolute;
-  left: -10%;
-  right: -10%;
-  bottom: -6%;
-  height: 24%;
-  border-radius: 50% 50% 0 0;
-  background: radial-gradient(100% 100% at 50% 100%, #ffffff 0%, rgba(255, 255, 255, .9) 55%, rgba(255, 255, 255, 0) 100%);
-  pointer-events: none;
-}
-
-.tree-svg {
-  position: relative;
-  z-index: 1;
-  width: 76%;
-  height: auto;
-  margin-bottom: 3%;
-  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .32));
-}
-
-.tree-lights circle {
-  animation: xmasTwinkle 2.4s ease-in-out infinite;
-}
-
-@keyframes xmasTwinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: .25; }
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .tree-snow {
@@ -8047,6 +8017,15 @@ html.xmas-on .float-pill--since {
   width: 100%;
   height: 100%;
   overflow: visible;
+}
+
+.tree-lights circle {
+  animation: xmasTwinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes xmasTwinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .25; }
 }
 
 .tree-deco__stage.is-complete .tree-halo {
